@@ -17,6 +17,10 @@ international guideline, and say it is not Canadian.
   The page may fetch only its own files; it must never fetch other hosts at runtime.
 - Leaflets: `handouts.js`, `handouts2.js` and `handouts-auto.js` (format in `LEAFLETS.md`). New clinical content is marked
   `draft:true` until Humzah reviews it.
+- **Standing rule from Humzah:** every leaflet, and all other clinical content (flags, calculators, translations), must be
+  double-checked against the current Health Canada product monograph AND the relevant clinical guideline before it is
+  published. Follow the Verification section of LEAFLETS.md and record the `verified` field. Translations are made
+  only from verified English leaflets.
 - Treat every value from data files as text (`esc()` or textContent).
 
 ## Working rules

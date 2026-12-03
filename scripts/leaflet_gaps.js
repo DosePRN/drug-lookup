@@ -9,6 +9,12 @@ for (const f of ['handouts.js', 'handouts2.js', 'handouts-auto.js']) {
   const p = path.join(root, f); if (fs.existsSync(p)) eval(fs.readFileSync(p, 'utf8'));
 }
 const H = window.HANDOUTS;
+if (process.argv.includes('--unverified')) {
+  const u = H.filter(h => !h.verified);
+  console.log(`${u.length} of ${H.length} leaflets not yet verified against monograph + guideline:`);
+  for (const h of u) console.log(`- ${h.id}: ${h.title}  [${(h.mol || h.combo || h.contains || []).slice(0, 4).join(', ')}]`);
+  process.exit(0);
+}
 const P = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json')));
 const O = JSON.parse(fs.readFileSync(path.join(root, 'data/odb.json')));
 const HOSP = /^(Intravenous|Intra-Arterial|Epidural|Intrathecal|Haemodialysis|Intravitreal|Intra-Articular|Intravesical|Block\/Infiltration|Intramuscular)$/;
@@ -31,7 +37,7 @@ for (const p of P) {
   const g = gap[p.m] || (gap[p.m] = { m: p.m, score: 0, routes: new Set(), brands: new Set(), odb: 0 });
   g.score += w; (p.r || []).forEach(r => g.routes.add(r)); g.brands.add(p.b); if (o) g.odb++;
 }
-const N = +process.argv[2] || 25;
+const N = +process.argv.find(a => /^\d+$/.test(a)) || 25;
 const list = Object.values(gap).filter(g => g.score >= 0.5).sort((a, b) => b.score - a.score);
 console.log(`${list.length} drugs without a leaflet. Top ${N}:`);
 for (const g of list.slice(0, N))
