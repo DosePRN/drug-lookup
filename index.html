@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search Canadian drug products, Ontario Drug Benefit coverage, EAP and Limited Use criteria, and print patient leaflets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232346d1%27/%3E%3Cpath d=%27M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z%27 fill=%27white%27/%3E%3C/svg%3E">
+<title>Canadian Drug Lookup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical counter-side reference; plain words for patients.
+   IDEA: the pharmacy shelf — a search counter up top, a product drawer of strengths, and a take-home leaflet.
+   PICTURE: the live drug card itself: strength chips, coverage verdict, and a printable visual leaflet with pictograms.
+   COLOUR and TYPE: white paper, ink #15171c, cobalt #2346d1 lead, coral #d93b3b for danger, amber #b86e00 for caution, green #1f7a4d only for "covered". Atkinson Hyperlegible (designed for low-vision legibility).
+   LAYOUT: search band full width; molecule header; strengths row; two columns (products | coverage) collapsing under 900px; leaflet below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#15171c,#e9ecf2);--mute:light-dark(#5b6170,#9aa3b5);--line:light-dark(#e3e6ec,#262c38);--panel:light-dark(#f4f6fa,#161b24);--co:light-dark(#2346d1,#7f9bff);--coS:light-dark(#e9eeff,#1c2440);--ok:light-dark(#1f7a4d,#5fd39a);--okS:light-dark(#e6f5ec,#13291e);--warn:light-dark(#9a5b00,#f5b04a);--warnS:light-dark(#fff4e0,#2b2112);--bad:light-dark(#c42f2f,#ff7b7b);--badS:light-dark(#fdeaea,#2e1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--co)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+header.top{background:var(--co);color:#fff;padding-bottom:28px}
+header.top h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header.top p{margin:0;opacity:.9;max-width:70ch}
+.sbox{position:relative;margin-top:20px;max-width:760px}
+.sbox input{width:100%;font:inherit;font-size:20px;padding:16px 18px 16px 52px;border-radius:14px;border:0;background:#fff;color:#15171c;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.sbox input:focus{outline:3px solid #ffd84a;outline-offset:2px}
+.sbox svg.mag{position:absolute;left:16px;top:18px;width:24px;height:24px;color:#5b6170}
+.dd{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;max-height:70vh;overflow-y:auto}
+.dd button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;color:inherit;cursor:pointer;min-height:44px}
+.dd button.on,.dd button:hover{background:var(--coS)}
+.dd .nm{font-weight:700}.dd .sub{color:var(--mute);font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd .ct{font-size:13px;color:var(--mute);white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;opacity:.9}
+.meta label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.status{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;white-space:nowrap}
+.chip:hover{border-color:var(--co)}
+.chip.on{background:var(--co);border-color:var(--co);color:#fff}
+.chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.fgroup{margin:14px 0 4px;font-size:14px;color:var(--mute);font-weight:700}
+.mhead h2{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0 0 6px}
+.mhead .cls{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:24px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:22px;margin:0 0 12px;line-height:1.2}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--line);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.din{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.b-gb{background:var(--okS);color:var(--ok)}.b-lu{background:var(--coS);color:var(--co)}.b-eap,.b-eapofi,.b-temp{background:var(--warnS);color:var(--warn)}.b-ofi,.b-none,.b-nb{background:var(--badS);color:var(--bad)}.b-otc{background:var(--panel);color:var(--mute)}
+.verdict{border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.verdict .big{font-size:24px;font-weight:700;line-height:1.2}
+.v-gb{background:var(--okS);color:var(--ok)}.v-lu{background:var(--coS);color:var(--co)}.v-eap{background:var(--warnS);color:var(--warn)}.v-none{background:var(--badS);color:var(--bad)}.v-otc{background:var(--panel)}
+.verdict p{margin:6px 0 0;color:var(--ink)}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px;background:var(--bg)}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details ul{margin:4px 0;padding-left:20px}details li{margin:4px 0}
+.lu{border-left:4px solid var(--co);padding:8px 12px;margin:10px 0;background:var(--panel);border-radius:0 8px 8px 0;white-space:pre-wrap;font-size:15px}
+.lu b{display:block;margin-bottom:4px}
+.small{font-size:13px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--co);color:#fff}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,.dd button:focus-visible,summary:focus-visible{outline:3px solid #ffb100;outline-offset:2px}
+.hsec{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+.hbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.empty{padding:40px 0;color:var(--mute)}
+.home .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.home .grid button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.home .grid button:hover{border-color:var(--co)}
+.prog{height:6px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:14px;max-width:760px}.prog i{display:block;height:100%;width:0;background:#ffd84a;transition:width .2s}
+/* ---------- Patient leaflet (always light paper) ---------- */
+.leaf{color-scheme:light;background:#fff;color:#15171c;width:100%;max-width:816px;border:1px solid #d8dce4;border-radius:6px;box-shadow:0 8px 30px rgba(20,30,60,.12);overflow:hidden;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.leaf .lh{background:#2346d1;color:#fff;padding:26px 30px 22px}
+.leaf .lh .k{font-size:14px;opacity:.9}
+.leaf .lh h4{margin:4px 0 6px;font-size:34px;line-height:1.05}
+.leaf .lh .for{font-size:19px;line-height:1.35;max-width:60ch}
+.leaf .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #e3e6ec}
+.leaf .ic{padding:18px 16px;display:flex;gap:12px;align-items:center;border-right:1px solid #e3e6ec}
+.leaf .ic:last-child{border-right:0}
+.leaf .ic svg{flex:none;width:52px;height:52px;color:#2346d1}
+.leaf .ic b{display:block;font-size:17px;line-height:1.2}.leaf .ic span{font-size:14px;color:#4b5263;line-height:1.3;display:block}
+.leaf .dose{padding:14px 30px;background:#f4f6fa;border-bottom:1px solid #e3e6ec;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:baseline;font-size:17px}
+.leaf .dose .lab{font-weight:700;font-size:14px;color:#4b5263}
+.leaf [contenteditable]{min-height:26px;border-bottom:1.5px dashed #9aa3b5;padding:0 4px;outline:none}
+.leaf [contenteditable]:empty::before{content:attr(data-ph);color:#9aa3b5}
+.leaf.exporting [contenteditable]{border-bottom-color:transparent}.leaf.exporting [contenteditable]:empty::before{content:''}
+.leaf [contenteditable]:focus{border-bottom-color:#2346d1;background:#fff}
+.leaf .body{padding:20px 30px 8px}
+.leaf .how{margin:0 0 16px;padding:0;list-style:none;font-size:18px}
+.leaf .how li{display:flex;gap:12px;margin:8px 0;line-height:1.4}
+.leaf .how li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#2346d1;margin-top:9px}
+.leaf .expect{font-size:17px;background:#e9eeff;border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+.leaf .expect svg{flex:none;width:30px;height:30px;color:#2346d1}
+.leaf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.leaf .box{border-radius:12px;padding:14px 16px;font-size:16px}
+.leaf .box h5{margin:0 0 8px;font-size:18px;display:flex;gap:8px;align-items:center}
+.leaf .box h5 svg{width:26px;height:26px;flex:none}
+.leaf .box ul{margin:0;padding-left:20px}.leaf .box li{margin:5px 0;line-height:1.35}
+.leaf .ok{background:#eef7f1;border:1.5px solid #bfe3cd}.leaf .ok h5{color:#1f7a4d}
+.leaf .bad{background:#fdeeee;border:2px solid #f0b4b4}.leaf .bad h5{color:#c42f2f}
+.leaf .av{background:#fff6e5;border:1.5px solid #f2d39a}.leaf .av h5{color:#8a5200}
+.leaf .tp{background:#f4f6fa;border:1.5px solid #e3e6ec}.leaf .tp h5{color:#2346d1}
+.leaf .ft{padding:12px 30px 18px;border-top:1px solid #e3e6ec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;font-size:14px}
+.leaf .ft .lab{font-weight:700;color:#4b5263;font-size:13px}
+.leaf .refs{padding:10px 30px 20px;font-size:12px;color:#5b6170;line-height:1.4}
+.leaf .stack2+.stack2{border-top:6px solid #e3e6ec}
+@media(max-width:640px){.leaf .row{grid-template-columns:minmax(0,1fr)}.leaf .ic{border-right:0;border-bottom:1px solid #e3e6ec}.leaf .two,.leaf .ft{grid-template-columns:minmax(0,1fr)}.leaf .lh,.leaf .body,.leaf .dose,.leaf .ft,.leaf .refs{padding-left:18px;padding-right:18px}.leaf .lh h4{font-size:28px}}
+@media print{@page{size:letter;margin:12mm}body *{visibility:hidden}#leaf,#leaf *{visibility:visible}#leaf{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none;border:0}.leaf [contenteditable]{border-bottom-color:transparent}.leaf [contenteditable]:empty{display:none}.leaf .lh,.leaf .box,.leaf .expect,.leaf .dose{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#15171c;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:50;display:none}
+@media (prefers-reduced-motion:no-preference){.chip,.dd button{transition:background .12s,border-color .12s}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <h1>Canadian drug lookup</h1>
+  <p>Every marketed product in Health Canada’s Drug Product Database, matched to the Ontario Drug Benefit formulary and EAP list, with coverage pathways and take-home patient leaflets.</p>
+  <div class="sbox" role="combobox" aria-expanded="false" aria-owns="dd">
+   <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Loading drug list…" aria-label="Search by generic name, brand or DIN" disabled>
+   <div id="dd" class="dd" role="listbox" hidden></div>
+  </div>
+  <div class="prog" id="prog"><i></i></div>
+  <div class="meta" id="meta"></div>
+ </div>
+</header>
+<main class="band"><div class="wrap" id="main"><p class="status">Loading Health Canada and ODB data…</p></div></main>
+<footer class="band" style="border-top:1px solid var(--line);font-size:13px;color:var(--mute)"><div class="wrap">Data: Health Canada Drug Product Database (marketed human products) · Ontario Drug Benefit Formulary/CDI XML data extract · Ontario EAP drug list — refreshed weekly; dates shown at the top. Contains information licensed under the Open Government Licence – Canada and the Open Government Licence – Ontario.<br>For use by pharmacy professionals as a reference. Always confirm coverage with the official formulary and the patient’s plan, and review leaflets before giving them to patients. Not medical advice.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="handouts.js"></script>
+<script src="handouts2.js"></script>
+<script src="handouts-auto.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tc=s=>String(s||'').toLowerCase().replace(/(^|[\s\-\/(+])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+const money=v=>v==null||v===''?'':'$'+Number(v).toFixed(Number(v)<1?4:2);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+let P=[],ODB=null,MOL=new Map(),SLUG=new Map(),showHosp=store.get('showHosp',false),cur=null;
+const HOSP=new Set(['Intravenous','Intra-Arterial','Epidural','Intrathecal','Haemodialysis','Block/Infiltration','Intravitreal','Intra-Articular','Intravesical','Intracavernosal','Intradermal','Intralesional','Intracardiac','Perfusion','Irrigation','Intraperitoneal','Intrapleural','Intracameral','Intraocular','Intratympanic','Retrobulbar','Infiltration','Peritoneal Dialysis','Intra-Amniotic','Intrauterine','Intracavitary','Intraosseous','Intraventricular','Intravenous Drip','Intravascular','Percutaneous']);
+const isHosp=p=>(p.s||[]).includes('SCHEDULE C')||((p.r||[]).length&&p.r.every(r=>HOSP.has(r))&&!(ODB&&ODB.odb[p.d]));
+
+async function getJSON(url,w){
+ const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+ const rd=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;w(n)}
+ return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+async function load(){
+ const tot=6.7e6;let a=0,b=0;const bar=$('#prog i');const up=()=>{bar.style.width=Math.min(100,(a+b)/tot*100)+'%';$('#q').placeholder=`Loading… ${((a+b)/1e6).toFixed(1)} MB`};
+ [P,ODB]=await Promise.all([getJSON('data/products.json',n=>{a=n;up()}),getJSON('data/odb.json',n=>{b=n;up()})]);
+ $('#prog').remove();
+ for(const p of P){let m=MOL.get(p.m);if(!m){m={k:p.m,name:tc(p.m),ps:[],brands:new Set(),atcn:p.atcn,atc:p.atc};MOL.set(p.m,m)}m.ps.push(p);m.brands.add(p.b);if(!m.atc&&p.atc){m.atc=p.atc;m.atcn=p.atcn}}
+ for(const m of MOL.values()){m.slug=slug(m.k);SLUG.set(m.slug,m);m.hosp=m.ps.every(isHosp);m.bs=[...m.brands].join(' ').toLowerCase();m.lk=m.k.toLowerCase()}
+ const q=$('#q');q.disabled=false;q.placeholder='Search a generic, brand or DIN — e.g. atorvastatin, Lipitor, 02230711';
+ $('#meta').innerHTML=`<span>Health Canada DPD extract: ${esc(ODB.meta.dpdExtract||'2026-11-02')}</span><span>ODB Formulary effective ${esc(ODB.meta.formularyDate)}</span>${ODB.meta.built?`<span>Updated ${esc(ODB.meta.built)}</span>`:''}<span>${esc(ODB.meta.eapList)}</span><label><input type="checkbox" id="hosp" ${showHosp?'checked':''}> Show hospital/clinic-only products</label>`;
+ $('#hosp').onchange=e=>{showHosp=e.target.checked;store.set('showHosp',showHosp);route()};
+ route();
+}
+
+/* ---------- search ---------- */
+function search(t){
+ t=t.trim().toLowerCase();if(!t)return[];
+ const dig=t.replace(/\D/g,'');const out=[];
+ if(/^\d{5,8}$/.test(t)){for(const p of P)if(p.d.includes(dig)){const m=MOL.get(p.m);out.push({m,sc:p.d===dig.padStart(8,'0')?0:1,why:'DIN '+p.d+' · '+tc(p.b)})}return out.slice(0,15)}
+ for(const m of MOL.values()){
+  if(m.hosp&&!showHosp)continue;
+  let sc=99,why='';
+  if(m.lk===t)sc=0;else if(m.lk.startsWith(t))sc=1;else if(m.lk.split(/[ +]+/).some(w=>w.startsWith(t)))sc=2;else if(m.lk.includes(t))sc=4;
+  const tk=t.split(/[\s+\/,&-]+/).filter(Boolean);
+  if(sc>2&&tk.length>1){const ws=m.lk.split(/[ +]+/);if(tk.every(x=>ws.some(w=>w.startsWith(x))))sc=2;else if(tk.every(x=>m.bs.includes(x))){sc=Math.min(sc,5);why='Brand: '+tc([...m.brands].find(b=>tk.every(x=>b.toLowerCase().includes(x)))||[...m.brands][0])}}
+  if(sc>2){const b=[...m.brands].find(x=>x.toLowerCase().startsWith(t));if(b){sc=Math.min(sc,3);why='Brand: '+tc(b)}else if(m.bs.includes(t)){sc=Math.min(sc,5);why='Brand: '+tc([...m.brands].find(x=>x.toLowerCase().includes(t)))}}
+  if(sc<99)out.push({m,sc,why});
+ }
+ out.sort((a,b)=>a.sc-b.sc||(a.m.k.includes('+')-b.m.k.includes('+'))||b.m.ps.length-a.m.ps.length||a.m.k.localeCompare(b.m.k));
+ return out.slice(0,14);
+}
+let hits=[],hi=0;
+function drawDD(){
+ const dd=$('#dd');const qv=$('#q').value.trim();
+ if(!hits.length&&qv.length>2&&document.activeElement===$('#q')){dd.hidden=false;dd.innerHTML='<div style="padding:14px 16px;color:var(--mute)">No match. Try the generic name, a brand, or an 8-digit DIN.</div>';return}
+ if(!hits.length){dd.hidden=true;$('.sbox').setAttribute('aria-expanded','false');return}
+ dd.hidden=false;$('.sbox').setAttribute('aria-expanded','true');
+ dd.innerHTML=hits.map((h,i)=>`<button role="option" data-i="${i}" class="${i===hi?'on':''}"><span class="nm">${esc(h.m.name)}</span><span class="sub">${esc(h.why||[...h.m.brands].slice(0,4).map(tc).join(', '))}</span><span class="ct">${h.m.ps.length} product${h.m.ps.length>1?'s':''}</span></button>`).join('');
+}
+$('#q').addEventListener('input',e=>{hits=search(e.target.value);hi=0;drawDD()});
+$('#q').addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){hi=Math.min(hi+1,hits.length-1);drawDD();e.preventDefault()}
+ else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0);drawDD();e.preventDefault()}
+ else if(e.key==='Enter'&&hits[hi]&&hits[hi].m){go(hits[hi].m,e.target.value)}
+ else if(e.key==='Escape'){hits=[];drawDD()}
+});
+$('#dd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(hits[+b.dataset.i].m,$('#q').value)});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox')){hits=[];drawDD()}});
+function go(m,typed){hits=[];drawDD();$('#q').value=m.name;const dig=(typed||'').replace(/\D/g,'');cur={m,din:/^\d{5,8}$/.test((typed||'').trim())?dig.padStart(8,'0'):null};if(location.hash!=='#'+m.slug)location.hash=m.slug;else route()}
+window.addEventListener('hashchange',route);
+
+/* ---------- strengths ---------- */
+const UNIT={MG:'mg',MCG:'mcg',G:'g',ML:'mL','%':'%',UNIT:'units',IU:'IU',MEQ:'mEq',MMOL:'mmol',L:'L',NG:'ng','MG/ACT':'mg/act'};
+const DEN={ML:'mL',ACT:'actuation',DOSE:'dose',HR:'h',G:'g',L:'L','24 HR':'24 h',PATCH:'patch',VIAL:'vial',SYR:'syringe',PEN:'pen',SUP:'suppository',SPRAY:'spray',BLI:'blister',INH:'inhalation',DROP:'drop'};
+const num=s=>{s=String(s||'');return s.includes('.')?String(parseFloat(s)):s};
+function strengthOf(p){
+ if(p.odbOnly)return(p.ai[0][1]||'').replace(/\s+/g,' ')||'—';
+ return [...(p.ai||[])].sort((x,y)=>x[0].localeCompare(y[0])).map(a=>{let s=num(a[1])+' '+(UNIT[a[2]]||String(a[2]||'').toLowerCase());const dv=a[3],du=String(a[4]||'').toUpperCase();if(du&&!['TAB','CAP','','EACH','LOZ','SUP'].includes(du))s+=' / '+(dv&&dv!=='1'?num(dv)+' ':'')+(DEN[du]||du.toLowerCase());return s.trim()}).join(' + ')||'—';
+}
+const sk=s=>(String(s).toLowerCase().replace(/units?/g,'u').replace(/metered\s*dose|actuation|inhalation|dose\b/g,'act').match(/[\d.]+\s*[a-z%µ]+(\s*\/\s*[\d.]*\s*[a-z]+)?/g)||[String(s)]).map(x=>x.replace(/\s+/g,'').replace(/^(\d+)\.0+(?=\D)/,'$1')).sort().join('|');
+function groups(m){
+ const g=new Map();const late=[];
+ for(const p of m.ps){if(!showHosp&&isHosp(p)&&!m.hosp)continue;if(p.odbOnly){late.push(p);continue}const form=(p.f||[]).join(', ')||'Other';const rt=(p.r||[]).join(', ');const s=strengthOf(p);const k=form+'|'+rt+'|'+s;let x=g.get(k);if(!x){x={k,form,rt,s,ps:[],n:parseFloat(s)||0};g.set(k,x)}x.ps.push(p)}
+ for(const p of late){const ss=sk(strengthOf(p)),df=String((p.f||[])[0]||'').toLowerCase();
+  const c=[...g.values()].filter(x=>sk(x.s)===ss);
+  const hit=c.find(x=>x.form.toLowerCase().startsWith(df.slice(0,3)))||(c.length===1?c[0]:null);
+  if(hit){hit.ps.push(p);continue}
+  const form=(p.f||[]).join(', ')||'Other',s=strengthOf(p),k=form+'||'+s;let x=g.get(k);if(!x){x={k,form,rt:'',s,ps:[],n:parseFloat(s)||0};g.set(k,x)}x.ps.push(p)}
+ return[...g.values()].sort((a,b)=>a.form.localeCompare(b.form)||a.rt.localeCompare(b.rt)||a.n-b.n||a.s.localeCompare(b.s));
+}
+
+/* ---------- coverage ---------- */
+const OTC=p=>(p.s||[]).every(s=>/NON-PRESCRIPTION|ETHICAL/.test(s))&&(p.s||[]).length>0;
+function odbStatus(p){
+ const o=ODB.odb[p.d],e=ODB.eap[p.d];
+ if(o){const a=o.a||{};
+  if(a.notABenefit){if(a.sec3bEAP)return{k:'eapofi',t:'EAP only',o};if(a.sec3b)return{k:'ofi',t:'Not covered (OFI)',o};return{k:'nb',t:'Not covered',o}}
+  if(a.sec3c)return{k:'temp',t:'Temporary benefit',o};
+  if(o.lu)return{k:'lu',t:'Limited Use',o};
+  return{k:'gb',t:'General Benefit',o};
+ }
+ if(e)return{k:'eap',t:'EAP list',e};
+ if(OTC(p))return{k:'otc',t:'OTC – not listed'};
+ return{k:'none',t:'Not listed'};
+}
+const RANK={gb:0,temp:1,lu:2,eap:3,eapofi:3,nb:5,ofi:5,otc:6,none:7};
+
+/* ---------- views ---------- */
+function route(){
+ if(!ODB)return;
+ const h=decodeURIComponent(location.hash.slice(1));
+ const m=SLUG.get(h);
+ if(!m){home();return}
+ if(!cur||cur.m!==m)cur={m,din:null};
+ $('#q').value=m.name;
+ molecule(m);
+}
+const POP=['atorvastatin','rosuvastatin','metformin','ramipril','amlodipine','levothyroxine','pantoprazole','escitalopram','sertraline','apixaban','salbutamol','empagliflozin','semaglutide','candesartan','gabapentin','amoxicillin'];
+function home(){
+ $('#main').innerHTML=`<div class="home"><h3>Start with a drug</h3><p class="status">Type a generic name, brand or DIN above. Common picks:</p><div class="grid">${POP.map(s=>SLUG.get(s)).filter(Boolean).map(m=>`<button data-s="${m.slug}"><b>${esc(m.name)}</b><br><span class="small">${m.ps.length} products · ${esc(tc(m.atcn||''))}</span></button>`).join('')}</div>
+ <details style="margin-top:28px"><summary>How coverage is worked out</summary><ul>
+ <li><b>ODB status</b> is matched by DIN to the ODB Formulary/CDI XML data extract (effective ${esc(ODB.meta.formularyDate)}).</li>
+ <li><b>EAP</b> uses the ministry’s list of EAP drugs with DINs (${esc(ODB.meta.eapList)}). It is not exhaustive — any unlisted drug can still be requested.</li>
+ <li><b>Private plans</b> don’t publish their formularies as open data, so this tool gives the usual patterns and how to check a specific plan — it can’t confirm one patient’s plan.</li>
+ <li>Leaflets are written in plain language from Health Canada product monographs and the Canadian guideline cited on each one.</li></ul></details></div>`;
+ $('#main').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>location.hash=b.dataset.s);
+}
+function molecule(m){
+ const G=groups(m);
+ let sel=G.find(g=>cur.din&&g.ps.some(p=>p.d===cur.din))||G.find(g=>g.k===cur.g)||G.find(g=>g.ps.some(p=>ODB.odb[p.d]))||G[0];
+ if(!sel){$('#main').innerHTML='<p class="empty">No community products for this drug. Tick “Show hospital/clinic-only products” to see them.</p>';return}
+ cur.g=sel.k;
+ const sch=[...new Set(m.ps.flatMap(p=>p.s||[]))].filter(s=>s!=='ODB LISTING');
+ const hs=matchHandouts(sel);
+ const byForm=new Map();for(const g of G){const f=g.form+(g.rt?' · '+g.rt:'');if(!byForm.has(f))byForm.set(f,[]);byForm.get(f).push(g)}
+ const dotC=g=>{const r=Math.min(...g.ps.map(p=>RANK[odbStatus(p).k]));return r<=1?'var(--ok)':r<=3?(r===2?'var(--co)':'var(--warn)'):'var(--line)'};
+ $('#main').innerHTML=`
+ <div class="mhead"><h2>${esc(m.name)}</h2><div class="cls">${esc(tc(m.atcn||''))}${m.atc?' · ATC '+esc(m.atc):''}</div>
+  <div class="tags">${sch.map(s=>`<span class="tag">${esc(tc(s))}</span>`).join('')}${m.ps.some(p=>p.bio)?'<span class="tag">Biosimilar available</span>':''}<span class="tag">${m.ps.length} product${m.ps.length>1?'s':''} · ${new Set(m.ps.map(p=>p.co)).size} companies</span>${matchHandouts(G[0]).length?'<span class="tag">Patient leaflet ✓</span>':''}</div></div>
+ <h3 style="margin-top:24px">Pick a strength</h3>
+ <p class="small"><span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--ok)"></span>ODB general benefit</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--co)"></span>ODB Limited Use</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--warn)"></span>EAP</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--line)"></span>Not on ODB</span></p>
+ ${[...byForm].map(([f,gs])=>`<div class="fgroup">${esc(f)}</div><div class="chips">${gs.map(g=>`<button class="chip ${g===sel?'on':''}" data-k="${esc(g.k)}"><span class="dot" style="background:${dotC(g)}"></span>${esc(g.s)}</button>`).join('')}</div>`).join('')}
+ <div class="cols"><section><h3>${esc(sel.s)} ${esc(sel.form.toLowerCase())} — ${sel.ps.length} product${sel.ps.length>1?'s':''}</h3>${prodTable(sel)}</section><section>${coverage(m,sel,G)}</section></div>
+ <section class="hsec" id="leafsec">${leafSection(m,sel,hs)}</section>`;
+ $('#main').querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{cur.g=b.dataset.k;cur.din=null;molecule(m)});
+ bindLeaf(m,sel,hs);
+ if(cur.din){const r=document.getElementById('r'+cur.din);if(r){r.style.background='var(--coS)';r.scrollIntoView({block:'center'})}}
+}
+function prodTable(g){
+ const ps=[...g.ps].sort((a,b)=>RANK[odbStatus(a).k]-RANK[odbStatus(b).k]||(+(ODB.odb[a.d]?.pr||9e9))-(+(ODB.odb[b.d]?.pr||9e9))||a.b.localeCompare(b.b));
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Product</th><th>DIN</th><th>ODB</th><th class="num">Unit price</th><th>Monograph</th></tr></thead><tbody>${ps.map(p=>{const s=odbStatus(p);const o=ODB.odb[p.d];
+  return `<tr id="r${esc(p.d)}"><td><b>${esc(tc(p.b))}</b>${p.de?' <span class="small">'+esc(tc(p.de))+'</span>':''}<br><span class="small">${esc(tc(p.co))}${p.bio?' · biosimilar':''}${p.odbOnly?' · ODB-listed; not in DPD marketed extract':''}</span></td><td class="din">${esc(p.d)}</td><td><span class="badge b-${s.k}">${esc(s.t)}</span>${s.o&&s.o.lu?'<br><span class="small">LU required</span>':''}</td><td class="num">${o&&o.pr?esc(money(o.pr)):''}${o&&o.pay&&o.pr&&+o.pay<+o.pr?'<br><span class="small">ODB pays '+esc(money(o.pay))+'</span>':''}</td><td>${p.c?`<a href="https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=${encodeURIComponent(p.c)}" target="_blank" rel="noopener">DPD page</a>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="small">Unit price = ODB Drug Benefit Price per unit (tablet, mL, etc.). “ODB pays” is the interchangeable reimbursement cap — a brand costs the patient the difference unless a no-substitution exemption applies. DPD page links to the current product monograph.</p>`;
+}
+function coverage(m,g,G){
+ const st=g.ps.map(p=>({p,s:odbStatus(p)}));
+ const best=st.reduce((a,b)=>RANK[b.s.k]<RANK[a.s.k]?b:a);
+ const k=best.s.k,n=st.filter(x=>x.s.k===k).length;
+ const lus=[...new Set(st.filter(x=>x.s.o&&x.s.o.lu).map(x=>x.s.o.lu))];
+ const pays=st.filter(x=>x.s.o&&(x.s.k==='gb'||x.s.k==='lu'||x.s.k==='temp')).map(x=>+(x.s.o.pay||x.s.o.pr)).filter(x=>x>0);
+ const dc=st.map(x=>x.s.o&&x.s.o.dc).find(Boolean);
+ const isOTC=g.ps.every(OTC);const rx=!isOTC;
+ const otherCovered=G.filter(x=>x!==g&&x.ps.some(p=>['gb','lu'].includes(odbStatus(p).k)));
+ const chronic=st.some(x=>x.s.o&&x.s.o.a&&x.s.o.a.chronicUseMed);
+ const selfMed=st.some(x=>x.s.o&&x.s.o.a&&x.s.o.a.selfMed);
+ let v='',cls='';
+ if(k==='gb'){cls='v-gb';v=`<div class="big">Covered by ODB — General Benefit</div><p>${n} of ${g.ps.length} product${g.ps.length>1?'s':''} at this strength ${n>1?'are':'is'} a benefit. No LU code or EAP needed.${pays.length?` ODB pays up to <b>${esc(money(Math.min(...pays)))}</b> per unit${dc?` (about ${esc(money(dc))} a day at usual dose)`:''}.`:''}</p>`}
+ else if(k==='temp'){cls='v-gb';v=`<div class="big">Temporary ODB benefit</div><p>Listed under Section 3C (often a shortage import). Coverage may end when supply returns.</p>`}
+ else if(k==='lu'){cls='v-lu';v=`<div class="big">ODB Limited Use — LU code needed</div><p>Covered only when the prescriber writes the matching LU code on the prescription and the patient meets the criteria below.</p>`}
+ else if(k==='eap'||k==='eapofi'){cls='v-eap';v=`<div class="big">Not on the formulary — EAP request needed</div><p>${k==='eapofi'?'Listed as Off-Formulary Interchangeable; ODB pays only after an Exceptional Access Program approval.':'On the ministry’s list of drugs funded through EAP for specific indications.'} The prescriber applies; approval isn’t guaranteed.</p>`}
+ else if(k==='ofi'||k==='nb'){cls='v-none';v=`<div class="big">Not covered by ODB</div><p>${k==='ofi'?'Off-Formulary Interchangeable (OFI): listed only so pharmacists can substitute between products. ODB doesn’t pay.':'Listed for interchangeability only — ODB pays for a different product in this group.'} ${rx?'An EAP request is still possible for a strong clinical reason.':''}</p>`}
+ else if(k==='otc'){cls='v-otc';v=`<div class="big">Over-the-counter — not on ODB</div><p>Usually paid out of pocket. Most private plans don’t cover OTC products unless the plan includes them with a prescription.</p>`}
+ else {cls='v-none';v=`<div class="big">Not on the ODB formulary</div><p>${rx?'Any Ontario prescriber can ask for case-by-case funding through the Exceptional Access Program. Approval needs a clear reason formulary options won’t work.':'Not a provincial benefit.'}</p>`}
+ if(otherCovered.length&&!['gb','lu'].includes(k))v+=`<p>✱ Other forms or strengths of ${esc(m.name.toLowerCase())} <b>are</b> covered: ${otherCovered.slice(0,6).map(x=>esc(x.s+' '+x.form.toLowerCase())).join('; ')}.</p>`;
+ if(selfMed)v+=`<p>ODB pays for this OTC product only with a prescription.</p>`;
+ let out=`<h3>Coverage</h3><div class="verdict ${cls}">${v}</div>`;
+ if(lus.length){out+=`<details open><summary>Limited Use criteria (${lus.length})</summary>${lus.map(id=>(ODB.LU[id]||[]).map(n=>n[0]?`<div class="lu"><b>LU code ${esc(n[0])}</b>${esc(n[2])}</div>`:`<div class="small" style="margin:6px 0">${esc(n[2])}</div>`).join('')).join('<hr style="border:0;border-top:1px solid var(--line)">')}</details>`}
+ const gn=st.map(x=>x.s.o&&ODB.gnotes[x.s.o.g]).find(Boolean)||st.map(x=>x.s.o&&x.s.o.note).find(Boolean);
+ if(gn)out+=`<details><summary>ODB therapeutic note</summary><p style="white-space:pre-wrap">${esc(gn)}</p></details>`;
+ if(rx&&!['gb','temp'].includes(k))out+=eapBox(k);
+ out+=privateBox(m,g,st,k);
+ out+=programsBox(chronic);
+ return out;
+}
+function eapBox(k){
+ return `<details ${k==='eap'||k==='eapofi'||k==='none'?'open':''}><summary>How to apply for EAP</summary><ul>
+ <li>Patient must be ODB-eligible (65+, OHIP+, ODSP/OW, Trillium, LTC, home care).</li>
+ <li>Prescriber submits through <a href="https://www.ontario.ca/page/sadie-special-authorization-digital-information-exchange" target="_blank" rel="noopener">SADIE</a> (online, shows criteria as you go) or faxes the standard form 4406-87 with clinical details: indication, what was tried and why it failed, doses and dates.</li>
+ <li>Check the published <a href="https://www.ontario.ca/files/moh-frequently-requested-drugs.pdf" target="_blank" rel="noopener">EAP criteria for frequently requested drugs</a> first — requests must meet every criterion. Some drugs qualify for the faster <a href="https://files.ontario.ca/moh-telephone-request-service-guide.pdf" target="_blank" rel="noopener">Telephone Request Service</a>.</li>
+ <li>Approval usually has to come <b>before</b> starting the drug. Urgent, life-threatening cases can use the Compassionate Review Policy.</li>
+ <li>If the patient doesn’t meet LU criteria, they may still qualify through EAP.</li>
+ <li>EAP questions: 416-327-8109 or 1-866-811-9893. <a href="https://www.ontario.ca/page/exceptional-access-program" target="_blank" rel="noopener">EAP program page</a>.</li></ul></details>`;
+}
+function privateBox(m,g,st,k){
+ const p0=g.ps[0];const atc=m.atc||'';const sch=new Set(g.ps.flatMap(p=>p.s||[]));
+ const multi=new Set(g.ps.map(p=>p.co)).size>1||st.some(x=>x.s.o&&x.s.o.pay&&x.s.o.pr&&+x.s.o.pay<+x.s.o.pr);
+ const bio=sch.has('SCHEDULE D')||g.ps.some(p=>p.bio)||/^L04A[ABC]|^L01F/.test(atc);
+ const L=[];
+ if(g.ps.every(OTC))L.push('<b>OTC:</b> most group plans exclude OTC products, even with a prescription. Some plans pay for specific OTCs (e.g., insulin, diabetic supplies) — check the plan booklet.');
+ if(multi)L.push('<b>Generic substitution:</b> most plans pay only the lowest-cost interchangeable product. If the patient wants the brand, they pay the difference unless the plan approves a “no substitution” request with a documented reason.');
+ if(bio)L.push('<b>Specialty/biologic:</b> expect prior authorization (PA) on virtually every plan, often biosimilar-first. Ask the manufacturer’s patient support program for help with the PA form, bridging supply and co-pay cards.');
+ if(['lu','eap','eapofi','none','ofi'].includes(k)&&!g.ps.every(OTC)&&!bio)L.push('<b>Restricted publicly = often restricted privately:</b> plans with “managed formularies” commonly require a PA form with criteria similar to ODB’s LU/EAP criteria. Open-formulary plans usually cover any Health Canada–approved Rx drug.');
+ if(/^G04BE/.test(atc))L.push('<b>Erectile dysfunction:</b> often excluded as a “lifestyle” drug or capped per year.');
+ if(/^A08|^A10BJ/.test(atc)&&g.ps.some(p=>/WEGOVY|SAXENDA|ZEPBOUND|CONTRAVE/i.test(p.b)))L.push('<b>Weight management:</b> many plans exclude anti-obesity drugs or require PA with BMI criteria; diabetes-indication products are covered more often.');
+ if(/^A10BJ|^A10BK/.test(atc))L.push('<b>Diabetes:</b> GLP-1 and SGLT2 drugs often need PA or step therapy (metformin first) on managed plans.');
+ if(/^G03G/.test(atc))L.push('<b>Fertility:</b> frequently excluded or subject to a lifetime maximum.');
+ if(/^N07BA/.test(atc))L.push('<b>Smoking cessation:</b> often covered with an annual or lifetime maximum.');
+ if([...sch].some(s=>/NARCOTIC|CONTROLLED|TARGETED/.test(s)))L.push('<b>Controlled drug:</b> some plans apply quantity limits or early-refill blocks.');
+ L.push('<b>Check the actual plan:</b> submit a test claim at the pharmacy, or have the patient search the drug in their insurer’s member app or portal (Sun Life, Manulife, Canada Life, Green Shield, Desjardins and Blue Cross all offer drug lookups). Ask for the plan’s PA form if the claim rejects.');
+ L.push('<b>Coordination:</b> private plan pays first; leftover costs can go to the Trillium Drug Program if the household qualifies. Anyone under 25 with any private plan is not eligible for OHIP+.');
+ return `<details open><summary>Private insurance considerations</summary><ul>${L.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="small">General patterns across Canadian group plans — not a lookup of a specific plan.</p></details>`;
+}
+function programsBox(chronic){
+ return `<details><summary>Ontario public programs</summary><ul>
+ <li><b>ODB</b> covers people 65+, OHIP+ (24 and under with no private plan), ODSP and Ontario Works, long-term care and homes for special care, home and community care, and Trillium households. <a href="https://www.ontario.ca/page/get-coverage-prescription-drugs" target="_blank" rel="noopener">Eligibility</a></li>
+ <li><b>Seniors:</b> $100 yearly deductible, then up to $6.11 per prescription. Lower-income seniors can apply to the <a href="https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment" target="_blank" rel="noopener">Seniors Co-Payment Program</a> (Aug 1 2026–Jul 31 2027: single net income ≤ $25,480, couple ≤ $42,290) — no deductible and up to $2 per prescription.</li>
+ <li><b>OHIP+:</b> no cost for ODB-listed drugs (and EAP approvals) for anyone 24 or younger with no private plan.</li>
+ <li><b>Trillium Drug Program:</b> for households whose drug costs are high compared with income. Deductible is about 4% of net household income, paid in quarters; then up to $2 per prescription. Program year Aug 1–Jul 31. <a href="https://www.ontario.ca/page/get-help-high-prescription-drug-costs" target="_blank" rel="noopener">Apply</a></li>
+ ${chronic?'<li><b>Chronic-use medication:</b> ODB flags this drug as chronic use, so ODB limits how many dispensing fees it pays per year — longer supplies are expected once the patient is stable.</li>':''}
+ </ul></details>`;
+}
+
+/* ---------- leaflets ---------- */
+const norm=n=>{n=String(n).replace(/\s*\(.*?\)\s*/g,' ').trim().toUpperCase();const S=new Set('HYDROCHLORIDE HCL SODIUM CALCIUM MESYLATE MALEATE ERBUMINE ARGININE BESYLATE SUCCINATE TARTRATE FUMARATE CITRATE POTASSIUM MAGNESIUM HYCLATE MONOHYDRATE DIHYDRATE TRIHYDRATE HEMIHYDRATE SULFATE SULPHATE ACETATE BROMIDE CILEXETIL MEDOXOMIL XINAFOATE PROPIONATE FUROATE DIPROPIONATE HYDROBROMIDE OXALATE'.split(' '));const w=n.split(/\s+/);while(w.length>1&&S.has(w[w.length-1]))w.pop();return w.join(' ')};
+function matchHandouts(g){
+ if(!g||!window.HANDOUTS)return[];
+ const p=g.ps.find(x=>!x.odbOnly)||g.ps[0];
+ const S=new Set(p.m.split(' + '));
+ const routes=(p.r||[]).map(r=>r.toLowerCase()),forms=(p.f||[]).join(' ');
+ const okRF=h=>(!h.route||!routes.length||h.route.some(r=>routes.includes(r.toLowerCase())))&&(!h.form||h.form.test(forms));
+ const same=(a)=>a.length===S.size&&a.every(x=>S.has(x));
+ const H=window.HANDOUTS;
+ const ex=H.find(h=>okRF(h)&&((h.combo&&same(h.combo))||(h.also&&h.also.some(same))||(h.contains&&S.size>1&&h.contains.every(x=>S.has(x)))));
+ if(ex)return[ex];
+ const out=[];
+ for(const x of S){const h=H.find(h=>okRF(h)&&h.mol&&h.mol.includes(x));if(h&&!out.includes(h))out.push(h)}
+ if(out.some(h=>h.id==='asa')){const mg=S.size===1?parseFloat(((p.ai||[])[0]||[])[1]):NaN;if(!(mg<=81))return out.filter(h=>h.id!=='asa')}
+ return out;
+}
+const I={
+ sun:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="9" fill="currentColor" fill-opacity=".15"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></svg>',
+ moon:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M33 31A14 14 0 0 1 19 9a15 15 0 1 0 20 20 14 14 0 0 1-6 2z" fill="currentColor" fill-opacity=".15"/><path d="M36 8l1.5 3 3 1.5-3 1.5L36 17l-1.5-3-3-1.5 3-1.5z" fill="currentColor"/></svg>',
+ bed:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 36V14M4 28h40v8M44 28v-4a6 6 0 0 0-6-6H20v10"/><circle cx="12" cy="22" r="4" fill="currentColor" fill-opacity=".15"/><path d="M30 6h6l-6 6h6" stroke-width="2.5"/></svg>',
+ sunmoon:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="15" cy="17" r="6" fill="currentColor" fill-opacity=".15"/><path d="M15 5v3M15 26v3M3 17h3M24 17h3M6.5 8.5l2 2M21.5 23.5l2 2M6.5 25.5l2-2M21.5 10.5l2-2"/><path d="M40 38a9 9 0 0 1-9-14 10 10 0 1 0 13 12 9 9 0 0 1-4 2z" fill="currentColor" fill-opacity=".15" stroke-linejoin="round"/></svg>',
+ clock:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="18" fill="currentColor" fill-opacity=".1"/><path d="M24 13v11l8 5"/></svg>',
+ cal:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4" fill="currentColor" fill-opacity=".08"/><path d="M6 19h36M16 5v9M32 5v9" stroke-linecap="round"/><rect x="25" y="25" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+ course:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4" fill="currentColor" fill-opacity=".08"/><path d="M6 19h36M16 5v9M32 5v9M16 30l5 5 10-10"/></svg>',
+ hand:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="16" width="28" height="16" rx="8" fill="currentColor" fill-opacity=".15"/><path d="M24 16v16"/><path d="M8 40h32"/><path d="M24 4v6M18 7l2 3M30 7l-2 3"/></svg>',
+ plate:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="26" r="13" fill="currentColor" fill-opacity=".12"/><circle cx="24" cy="26" r="7"/><path d="M5 8v10a3 3 0 0 0 3 3v19M5 8M11 8v10a3 3 0 0 1-3 3M43 8c-4 2-5 8-5 13h5v19"/></svg>',
+ noplate:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><path d="M12.7 12.7l22.6 22.6"/><path d="M24 14v10l6 3" stroke-width="2.5"/></svg>',
+ either:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="14" fill="currentColor" fill-opacity=".08"/><circle cx="24" cy="24" r="7"/><path d="M40 6l-6 6M34 6h6v6" stroke-width="2.5"/></svg>',
+ time:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 4h20M14 44h20M16 4c0 10 16 12 16 20S16 34 16 44M32 4c0 10-16 12-16 20s16 10 16 20"/><path d="M19 40h10" stroke-width="5"/></svg>',
+ check:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13" fill="currentColor" fill-opacity=".12"/><path d="M10 16.5l4 4 8-9"/></svg>',
+ alert:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 29 27H3z" fill="currentColor" fill-opacity=".15"/><path d="M16 13v6M16 23v.5"/></svg>',
+ stop:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="16" r="13" fill="currentColor" fill-opacity=".12"/><path d="M7 7l18 18"/></svg>',
+ bulb:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a8 8 0 1 1 10 0v3H11z" fill="currentColor" fill-opacity=".12"/><path d="M12 27h8"/></svg>'
+};
+const WHEN={morning:['sun','In the morning','Same time each day'],evening:['moon','In the evening','Same time each day'],bedtime:['bed','At bedtime',''],twice:['sunmoon','Twice a day','About 12 hours apart'],any:['clock','Once a day','Same time each day'],withmeals:['plate','With meals','As your label says'],weekly:['cal','Once a week','Same day each week'],asneeded:['hand','Only when needed','Follow the daily maximum'],course:['course','Finish the course','Unless told to stop'],asdirected:['clock','As directed','Follow your label'],once:['hand','One dose','Usually just once']};
+const FOOD={with:['plate','With food','Helps your stomach'],either:['plate','With or without food','Your choice — be consistent'],empty:['noplate','Empty stomach','30–60 min before eating'],before:['noplate','Before breakfast','30–60 minutes before'],beforemeals:['noplate','Before meals','15–30 minutes before'],after:['plate','After meals','Right after eating']};
+function leafHTML(h,m,g,multi){
+ const w=WHEN[h.when]||WHEN.asdirected,f=FOOD[h.food]||FOOD.either;
+ const S=new Set((g.ps.find(x=>!x.odbOnly)||g.ps[0]).m.split(' + '));
+ const notes=Object.entries(h.notes||{}).filter(([k])=>S.has(k)).map(([,v])=>v);
+ const how=[...h.how,...notes];
+ const missed=['asneeded','once'].includes(h.when)?'':(h.tips||[]).some(t=>/^Missed/.test(t))||(h.notes&&Object.values(h.notes).some(v=>/Missed/.test(v)&&notes.includes(v)))?'':'Missed a dose? Take it when you remember, unless it’s almost time for the next one — then skip it. Never take 2 doses together.';
+ const ph=store.get('pharm',{n:'',t:''});
+ return `<div class="stack2"><div class="lh"><div class="k">${multi?esc(h.title):'Your medicine'}</div><h4>${esc(m.name)}${g?' '+esc(g.s):''}</h4><div class="for">${esc(h.for)}</div></div>
+ <div class="row"><div class="ic">${I[w[0]]}<div><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></div><div class="ic">${I[f[0]]}<div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div></div><div class="ic">${I.time}<div><b>When it works</b><span>${esc(h.expect.split('. ')[0].replace(/\.$/,''))}</span></div></div></div>
+ <div class="dose"><span class="lab">Your dose</span><div contenteditable="true" data-ph="e.g. Take 1 tablet once a day" class="ed-dose"></div><span class="lab">For</span><div contenteditable="true" data-ph="Patient name (optional)"></div></div>
+ <div class="body"><ul class="how">${how.map(x=>'<li>'+esc(x)+'</li>').join('')}${missed?'<li>'+esc(missed)+'</li>':''}</ul>
+ <div class="expect">${I.time}<div><b>What to expect.</b> ${esc(h.expect)}</div></div>
+ <div class="two"><div class="box ok"><h5>${I.check}Common, usually mild</h5><ul>${h.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div style="font-size:14px;margin-top:8px;color:#4b5263">Often get better in 1–2 weeks. Tell your pharmacist if they bother you.</div></div>
+ <div class="box bad"><h5>${I.alert}Get help right away if</h5><ul>${h.urgent.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div style="font-size:14px;margin-top:8px;font-weight:700">Emergency: call 911</div></div></div>
+ <div class="two">${h.avoid.length?`<div class="box av"><h5>${I.stop}Avoid or ask first</h5><ul>${h.avoid.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:''}<div class="box tp"><h5>${I.bulb}Good to know</h5><ul>${[...(h.tips||[]),'Keep all medicines out of reach of children. Store at room temperature unless your label says otherwise.'].map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></div></div></div>`;
+}
+function leafSection(m,g,hs){
+ if(!hs.length)return `<h3>Patient leaflet</h3><p>No plain-language leaflet written for ${esc(m.name.toLowerCase())} yet. Use the <b>Patient Medication Information</b> section at the end of the product monograph (open a <i>DPD page</i> link above), and cover these points:</p>
+ <ul><li>What it’s for, in one sentence</li><li>How and when to take it; with or without food</li><li>When it starts working</li><li>Common side effects vs. ones that need urgent care</li><li>What to avoid (alcohol, other drugs, pregnancy)</li><li>Missed dose and storage</li></ul>`;
+ const ph=store.get('pharm',{n:'',t:''});
+ return `<h3>Patient leaflet</h3>${hs.some(h=>!h.reviewed)?'':'<!--'}<p class="small" style="background:var(--warnS);color:var(--warn);padding:8px 12px;border-radius:8px">Draft leaflet — written from the product monograph and Canadian guidelines; not yet reviewed by a pharmacist. Check it before handing it out.</p>${hs.some(h=>!h.reviewed)?'':'-->'}<div class="hbar"><button class="btn" id="prt">Print</button><button class="btn alt" id="pdf">Download PDF</button><button class="btn alt" id="png">Download image</button><button class="btn alt" id="cp">Copy as text</button><span class="small">Click the dashed lines to type the dose, patient name and your pharmacy details before saving.</span></div>
+ <div class="leaf" id="leaf">${hs.map(h=>leafHTML(h,m,g,hs.length>1)).join('')}
+ <div class="ft"><div><div class="lab">Pharmacy</div><div contenteditable="true" data-ph="Pharmacy name" id="phn">${esc(ph.n)}</div></div><div><div class="lab">Questions? Call</div><div contenteditable="true" data-ph="Pharmacy phone" id="pht">${esc(ph.t)}</div></div>
+ <div style="grid-column:1/-1;font-size:13px;color:#4b5263">Ontario Poison Centre: 1-800-268-9017 · Health811 (24/7 nurse advice): 811 · Crisis line: call or text 9-8-8</div></div>
+ <div class="refs"><b>Sources:</b> ${[...new Set(hs.flatMap(h=>h.ref))].map(esc).join(' · ')}. This leaflet does not replace advice from your health care team.</div></div>`;
+}
+function bindLeaf(m,g,hs){
+ if(!hs.length)return;
+ const sv=()=>store.set('pharm',{n:$('#phn').textContent.trim(),t:$('#pht').textContent.trim()});
+ $('#phn').addEventListener('input',sv);$('#pht').addEventListener('input',sv);
+ const fname=slug(m.name+' '+g.s)+'-patient-leaflet';
+ $('#cp').onclick=async()=>{const t=$('#leaf').innerText.replace(/\n{3,}/g,'\n\n');try{await navigator.clipboard.writeText(t);toast('Leaflet text copied')}catch(e){toast('Copy was blocked by the browser')}};
+ $('#prt').onclick=()=>window.print();$('#pdf').onclick=()=>exportLeaf(fname,'pdf');$('#png').onclick=()=>exportLeaf(fname,'png');
+}
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function exportLeaf(name,kind){
+ const btn=$(kind==='pdf'?'#pdf':'#png');const old=btn.textContent;btn.textContent='Preparing…';btn.disabled=true;
+ try{
+  await loadScript('lib/html2canvas.min.js');
+  const el=$('#leaf');const prevW=el.style.width;el.style.width='816px';el.classList.add('exporting');
+  const canvas=await window.html2canvas(el,{scale:2,backgroundColor:'#ffffff'});
+  el.style.width=prevW;el.classList.remove('exporting');
+  if(kind==='png'){saveBlob(await new Promise(r=>canvas.toBlob(r,'image/png')),name+'.png')}
+  else{
+   await loadScript('lib/jspdf.umd.min.js');
+   const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'letter'});
+   const pw=pdf.internal.pageSize.getWidth(),phH=pdf.internal.pageSize.getHeight(),mg=24;
+   const w=pw-mg*2,scale=w/canvas.width,pageH=(phH-mg*2)/scale;
+   for(let y=0,i=0;y<canvas.height;y+=pageH,i++){
+    const c=document.createElement('canvas');c.width=canvas.width;c.height=Math.min(pageH,canvas.height-y);
+    c.getContext('2d').drawImage(canvas,0,y,canvas.width,c.height,0,0,canvas.width,c.height);
+    if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',mg,mg,w,c.height*scale);
+   }
+   pdf.save(name+'.pdf');
+  }
+ }catch(e){toast('Couldn’t save: '+(e&&e.message||'error'))}
+ finally{btn.textContent=old;btn.disabled=false}
+}
+load().catch(e=>{$('#main').innerHTML='<p class="empty">Couldn’t load the drug data. Reload to try again. ('+esc(e.message)+')</p>'});
+}
+</script>
+</body>
+</html>
