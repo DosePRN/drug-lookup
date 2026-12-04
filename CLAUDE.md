@@ -21,6 +21,8 @@ international guideline, and say it is not Canadian.
   double-checked against the current Health Canada product monograph AND the relevant clinical guideline before it is
   published. Follow the Verification section of LEAFLETS.md and record the `verified` field. Translations are made
   only from verified English leaflets.
+- Offline app: `sw.js` (registered only outside Claude). Bump its `VERSION` whenever `lib/`, `icons/` or the shell file
+  list changes; add any new served file to `SHELL` or `DATA` there.
 - Treat every value from data files as text (`esc()` or textContent).
 
 ## Working rules
