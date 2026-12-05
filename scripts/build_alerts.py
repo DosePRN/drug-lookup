@@ -6,7 +6,9 @@ from the last 3 years, and matches each one to molecules by name. Matching is de
   - generic names: whole-word match of a Health Canada ingredient name (5+ letters) in the alert title or product field;
   - brand names: single-word prescription brands (6+ letters) that belong to exactly one ingredient set and never
     appear in non-health recalls (so everyday words can't match).
-  - "unauthorized product" advisories are left out: they are about illegal products, not the licensed drug.
+  - "unauthorized product", "undeclared drug" and "sold without market authorization" advisories are left out: they
+    are about illegal or adulterated products, not the licensed drug.
+  - a longer name is matched first and then removed, so "ethinyl estradiol" doesn't also count as "estradiol".
 Output: {"meta": {...}, "a": [{"id","t","u","d","c","cls","iss"}...newest first], "m": {INGREDIENT: [index, ...]}}
 """
 import collections, datetime, json, os, re, sys
@@ -16,7 +18,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'data', 'alerts.json')
 HEALTH_CATS = {'drugs', 'biologic or vaccine', 'health products', 'natural health products'}
 HEALTH_ORGS = {'drugs and health products', 'marketed health products'}
-SKIP_TITLE = re.compile(r'unauthori[sz]ed', re.I)
+SKIP_TITLE = re.compile(r'unauthori[sz]ed|undeclared|without (?:a )?market authori[sz]ation', re.I)
 STOP = {'ALCOHOL', 'WATER', 'GLYCERIN', 'OXYGEN', 'NITROGEN', 'SODIUM', 'POTASSIUM', 'CALCIUM', 'MAGNESIUM', 'IRON',
         'SULFUR', 'ACETONE', 'MENTHOL', 'CAMPHOR', 'HONEY', 'GLUCOSE', 'DEXTROSE', 'SUCROSE', 'LACTOSE', 'STARCH'}
 YEARS = 3
@@ -69,10 +71,11 @@ def main():
     alerts, idx = [], collections.defaultdict(list)
     health.sort(key=lambda x: field(x[0], 'Last updated'), reverse=True)
     for r, text in health:
-        hit = set()
-        for g, rx in gen_rx:
-            if rx.search(text):
+        hit, rest = set(), text
+        for g, rx in gen_rx:   # longest names first
+            if rx.search(rest):
                 hit.add(g)
+                rest = rx.sub('  ', rest)
         for w in set(text.split()):
             if w in brands:
                 hit.update(brands[w].split(' + '))
