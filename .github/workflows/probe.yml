@@ -1,0 +1,10 @@
+name: Probe (temporary)
+on:
+  push:
+    branches: [probe-day3]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_day3.py
