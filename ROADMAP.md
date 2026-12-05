@@ -18,7 +18,7 @@ Done 2026-12-03: (1) covered alternatives, (2) patient packet with pill chart, (
    "Shortage" badge on product rows and on strength chips, and a coverage-panel line: "Shortage reported — interchangeable
    products in stock:" listing same-strength DINs without a shortage. Show the data date.
 
-## Day 3: Dec 5
+## Day 3: Dec 5 (built 2026-12-05; flags draft, see commit notes)
 7. **Recalls and safety alerts.** Source: the Government of Canada Recalls and Safety Alerts open data / API
    (recalls-rappels.canada.ca). Find the documented feed. Weekly fetch of health-product recalls and advisories from
    the last 3 years → `data/alerts.json`, matched to molecules by generic and brand name (conservative; prefer

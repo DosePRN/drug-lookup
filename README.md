@@ -10,7 +10,9 @@ printable visual patient leaflets.
   2. rebuilds `data/` (`scripts/build_data.py`),
   3. refreshes drug shortages from Health Product Shortages Canada (`scripts/fetch_shortages.py`,
      `scripts/build_shortages.py`) — only once the `DSC_EMAIL` and `DSC_PASSWORD` repository secrets are set,
-  4. commits the changes and republishes the site on GitHub Pages.
+  4. refreshes health-product recalls and safety alerts from the Government of Canada Recalls and Safety Alerts open
+     data (`scripts/fetch_alerts.py`, `scripts/build_alerts.py`; last 3 years, matched to drugs by name),
+  5. commits the changes and republishes the site on GitHub Pages.
   If a source is down, the site keeps last week's data and the run shows a warning.
 - **Every week**, a scheduled Claude task adds about 10 new leaflets to `handouts-auto.js` (see `LEAFLETS.md`). They
   are marked draft until reviewed.
@@ -36,11 +38,14 @@ and `data/` (data refreshes in the background each time it opens online).
 |---|---|
 | `index.html` | the app |
 | `handouts*.js` | leaflet content |
-| `data/products.json`, `data/odb.json`, `data/shortages.json` | built data (don't edit by hand) |
+| `data/products.json`, `data/odb.json`, `data/shortages.json`, `data/alerts.json` | built data (don't edit by hand) |
+| `flags.js` | clinical flags (SADMANS, renal, high-alert, Beers 2023, ACB) — draft until reviewed |
 | `manifest.webmanifest`, `sw.js`, `icons/` | installable app and offline cache |
 | `scripts/` | data refresh and leaflet-gap tools |
 | `lib/` | html2canvas and jsPDF, for PDF export |
 
 Data: Health Canada DPD (Open Government Licence – Canada); Ontario Drug Benefit Formulary and EAP list
 (Open Government Licence – Ontario); drug shortage reports from Health Product Shortages Canada (formerly Drug
-Shortages Canada), via its public API. This is a reference for pharmacy professionals, not medical advice.
+Shortages Canada), via its public API; recalls and safety alerts from the Government of Canada Recalls and Safety
+Alerts open data (Open Government Licence – Canada). Other public plans (NIHB, BC, Alberta, Saskatchewan, Manitoba,
+Québec) are links only: none publishes a downloadable formulary file. This is a reference for pharmacy professionals, not medical advice.

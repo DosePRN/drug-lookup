@@ -172,6 +172,19 @@ body.pv header.top,body.pv .pkfab,body.pv footer{display:none}
 .meta .ib{font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;min-height:44px;cursor:pointer}
 .ihint{border:1px solid var(--line);background:var(--coS);border-radius:14px;padding:12px 16px;margin-bottom:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ihint p{margin:0;flex:1 1 240px}.ihint svg{width:20px;height:20px;vertical-align:-4px}
+/* clinical flags, safety alerts, other plans */
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fchip{font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.fchip.f-ren{background:var(--coS);border-color:var(--co);color:var(--co)}.fchip.f-hi{background:var(--badS);border-color:var(--bad);color:var(--bad)}
+.fchip.f-age,.fchip.f-sad{background:var(--warnS);border-color:var(--warn);color:var(--warn)}.fchip.f-ok{background:var(--okS);border-color:var(--ok);color:var(--ok)}.fchip.f-mut{color:var(--mute)}
+.fchip:focus-visible{outline:3px solid #ffb100;outline-offset:2px}
+.flagbox,.albox{margin-top:12px}.flagbox dl{margin:0}.frow{padding:10px 0;border-top:1px solid var(--line)}.frow dt{font-weight:700}.frow dd{margin:2px 0 0}
+.frow.hl{background:var(--coS);transition:background .3s}.fdraft{background:var(--warnS);color:var(--ink);padding:8px 12px;border-radius:8px}
+.b-draft{background:var(--warnS);color:var(--warn)}.b-new{background:light-dark(#c42f2f,#ff7b7b);color:light-dark(#fff,#1a0b0b)}
+.t-new{background:var(--badS);border-color:var(--bad);color:var(--bad);font-weight:700;text-decoration:none}
+.alist{list-style:none;padding:0!important;margin:4px 0}.alist li{padding:8px 0;border-top:1px solid var(--line)}
+details.more{border:0;padding:0;margin:0}details.more summary{padding:6px 0}
+#plans .cpy{font-variant-numeric:tabular-nums;margin:2px 0}
 @media (prefers-reduced-motion:no-preference){.chip,.dd button{transition:background .12s,border-color .12s}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}}
 </style>
@@ -192,13 +205,14 @@ body.pv header.top,body.pv .pkfab,body.pv footer{display:none}
  </div>
 </header>
 <main class="band"><div class="wrap" id="main"><p class="status">Loading Health Canada and ODB data…</p></div></main>
-<footer class="band" style="border-top:1px solid var(--line);font-size:13px;color:var(--mute)"><div class="wrap">Data: Health Canada Drug Product Database (marketed human products) · Ontario Drug Benefit Formulary/CDI XML data extract · Ontario EAP drug list — refreshed weekly; dates shown at the top. Contains information licensed under the Open Government Licence – Canada and the Open Government Licence – Ontario.<br>For use by pharmacy professionals as a reference. Always confirm coverage with the official formulary and the patient’s plan, and review leaflets before giving them to patients. Not medical advice.</div></footer>
+<footer class="band" style="border-top:1px solid var(--line);font-size:13px;color:var(--mute)"><div class="wrap">Data: Health Canada Drug Product Database (marketed human products) · Ontario Drug Benefit Formulary/CDI XML data extract · Ontario EAP drug list · Government of Canada Recalls and Safety Alerts — refreshed weekly; dates shown at the top. Contains information licensed under the Open Government Licence – Canada and the Open Government Licence – Ontario.<br>For use by pharmacy professionals as a reference. Always confirm coverage with the official formulary and the patient’s plan, and review leaflets before giving them to patients. Not medical advice.</div></footer>
 <button class="btn pkfab" id="pkfab" hidden>Patient packet<b id="pkn">0</b></button>
 <div class="toast" id="toast"></div>
 <script src="lib/qrcode.js"></script>
 <script src="handouts.js"></script>
 <script src="handouts2.js"></script>
 <script src="handouts-auto.js"></script>
+<script src="flags.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -231,6 +245,15 @@ const shOf=p=>SH.s[p.d];
 const shLab=x=>x.st==='anticipated_shortage'?'Shortage expected':'Shortage';
 const shUrl=x=>/^https:\/\/[a-z0-9.-]+\//i.test(x.u||'')?x.u:'';
 const shBadge=x=>`<span class="badge ${x.st==='anticipated_shortage'?'b-shx':'b-short'}">${shLab(x)}</span>`;
+/* recalls and safety alerts (data/alerts.json, weekly; matched to ingredients by name at build time) */
+let AL={meta:{},a:[],m:{}};
+const DAY=864e5;
+const alertsOf=m=>{const ix=new Set();for(const c of m.k.split(' + '))for(const i of (AL.m[c]||[]))ix.add(i);return [...ix].map(i=>AL.a[i]).filter(Boolean).sort((x,y)=>String(y.d).localeCompare(String(x.d)))};
+const isNew=a=>a.d&&(Date.now()-Date.parse(a.d))<90*DAY;
+const okUrl=(u,host)=>{try{const x=new URL(u);return x.protocol==='https:'&&(!host||x.hostname===host)?x.href:''}catch(e){return ''}};
+/* clinical flags (flags.js, draft) */
+const FL=window.FLAGS&&window.FLAGS.m?window.FLAGS:{meta:{},src:{},m:{}};
+const LOCAL_RT=new Set(['Topical','Ophthalmic','Otic','Inhalation','Nasal','Vaginal','Dental','Mouthwash/Gargle','Intra-Articular','Intralesional','Intravitreal','Urethral']);
 let P=[],ODB=null,MOL=new Map(),SLUG=new Map(),showHosp=store.get('showHosp',false),cur=null;
 const HOSP=new Set(['Intravenous','Intra-Arterial','Epidural','Intrathecal','Haemodialysis','Block/Infiltration','Intravitreal','Intra-Articular','Intravesical','Intracavernosal','Intradermal','Intralesional','Intracardiac','Perfusion','Irrigation','Intraperitoneal','Intrapleural','Intracameral','Intraocular','Intratympanic','Retrobulbar','Infiltration','Peritoneal Dialysis','Intra-Amniotic','Intrauterine','Intracavitary','Intraosseous','Intraventricular','Intravenous Drip','Intravascular','Percutaneous']);
 const isHosp=p=>(p.s||[]).includes('SCHEDULE C')||((p.r||[]).length&&p.r.every(r=>HOSP.has(r))&&!(ODB&&ODB.odb[p.d]));
@@ -243,16 +266,18 @@ async function getJSON(url,w){
 }
 async function load(){
  const tot=6.7e6;let a=0,b=0;const bar=$('#prog i');const up=()=>{bar.style.width=Math.min(100,(a+b)/tot*100)+'%';$('#q').placeholder=`Loading… ${((a+b)/1e6).toFixed(1)} MB`};
- let sh;
- [P,ODB,sh]=await Promise.all([getJSON('data/products.json',n=>{a=n;up()}),getJSON('data/odb.json',n=>{b=n;up()}),
-  fetch('data/shortages.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+ let sh,al;
+ [P,ODB,sh,al]=await Promise.all([getJSON('data/products.json',n=>{a=n;up()}),getJSON('data/odb.json',n=>{b=n;up()}),
+  fetch('data/shortages.json').then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('data/alerts.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
  if(sh&&sh.s&&typeof sh.s==='object')SH={meta:sh.meta||{},s:sh.s};
+ if(al&&Array.isArray(al.a)&&al.m&&typeof al.m==='object')AL={meta:al.meta||{},a:al.a,m:al.m};
  $('#prog').remove();
  for(const p of P){let m=MOL.get(p.m);if(!m){m={k:p.m,name:tc(p.m),ps:[],brands:new Set(),atcn:p.atcn,atc:p.atc};MOL.set(p.m,m)}m.ps.push(p);m.brands.add(p.b);if(!m.atc&&p.atc){m.atc=p.atc;m.atcn=p.atcn}}
  for(const m of MOL.values()){m.slug=slug(m.k);SLUG.set(m.slug,m);m.hosp=m.ps.every(isHosp);m.bs=[...m.brands].join(' ').toLowerCase();m.lk=m.k.toLowerCase();if(m.atc&&m.atc.length>=5){for(const L of [5,4]){const a=m.atc.slice(0,L);if(!ATC4.has(a))ATC4.set(a,[]);ATC4.get(a).push(m)}}}
  pkBadge();$('#pkfab').onclick=()=>location.hash='packet';
  const q=$('#q');q.disabled=false;q.placeholder='Search a generic, brand or DIN — e.g. atorvastatin, Lipitor, 02230711';
- $('#meta').innerHTML=`<span>Health Canada DPD extract: ${esc(ODB.meta.dpdExtract||'2026-11-02')}</span><span>ODB Formulary effective ${esc(ODB.meta.formularyDate)}</span>${ODB.meta.built?`<span>Updated ${esc(ODB.meta.built)}</span>`:''}<span>${esc(ODB.meta.eapList)}</span><span>${SH.meta.built?`Shortages: Health Product Shortages Canada, ${esc(SH.meta.built)}`:'Shortage data: not set up yet'}</span><label><input type="checkbox" id="hosp" ${showHosp?'checked':''}> Show hospital/clinic-only products</label>${navigator.onLine===false?'<span><b>Offline</b> — using the saved copy</span>':''}<button class="ib" id="inst" hidden>Install app</button>`;
+ $('#meta').innerHTML=`<span>Health Canada DPD extract: ${esc(ODB.meta.dpdExtract||'2026-11-02')}</span><span>ODB Formulary effective ${esc(ODB.meta.formularyDate)}</span>${ODB.meta.built?`<span>Updated ${esc(ODB.meta.built)}</span>`:''}<span>${esc(ODB.meta.eapList)}</span><span>${SH.meta.built?`Shortages: Health Product Shortages Canada, ${esc(SH.meta.built)}`:'Shortage data: not set up yet'}</span><span>${AL.meta.built?`Recalls and safety alerts: ${esc(AL.meta.built)}`:'Recall data: first refresh pending'}</span><label><input type="checkbox" id="hosp" ${showHosp?'checked':''}> Show hospital/clinic-only products</label>${navigator.onLine===false?'<span><b>Offline</b> — using the saved copy</span>':''}<button class="ib" id="inst" hidden>Install app</button>`;
  $('#hosp').onchange=e=>{showHosp=e.target.checked;store.set('showHosp',showHosp);route()};
  installUI();
  route();
@@ -393,11 +418,14 @@ function molecule(m){
  const chipSh=g=>{const xs=g.ps.map(shOf).filter(Boolean);if(!xs.length)return '';const conf=xs.some(x=>x.st!=='anticipated_shortage');return `<span class="sh ${conf?'':'x'}">${conf?'Shortage':'Shortage expected'}</span>`};
  const sch=[...new Set(m.ps.flatMap(p=>p.s||[]))].filter(s=>s!=='ODB LISTING');
  const hs=matchHandouts(sel);
+ const FLG=flagsUI(m,sel),ALS=AL.meta.built?alertsOf(m):[];
  const byForm=new Map();for(const g of G){const f=g.form+(g.rt?' · '+g.rt:'');if(!byForm.has(f))byForm.set(f,[]);byForm.get(f).push(g)}
  const dotC=g=>{const r=Math.min(...g.ps.map(p=>RANK[odbStatus(p).k]));return r<=1?'var(--ok)':r<=3?(r===2?'var(--co)':'var(--warn)'):'var(--line)'};
  $('#main').innerHTML=`
  <div class="mhead"><div class="ttl"><h2>${esc(m.name)}</h2><button class="star" id="fav" aria-pressed="${isFav(m.slug)}">${STAR.replace('<svg','<svg fill="'+(isFav(m.slug)?'currentColor':'none')+'"')}${isFav(m.slug)?'Favourite':'Add to favourites'}</button></div><div class="cls">${esc(tc(m.atcn||''))}${m.atc?' · ATC '+esc(m.atc):''}</div>
-  <div class="tags">${sch.map(s=>`<span class="tag">${esc(tc(s))}</span>`).join('')}${m.ps.some(p=>p.bio)?'<span class="tag">Biosimilar available</span>':''}<span class="tag">${m.ps.length} product${m.ps.length>1?'s':''} · ${new Set(m.ps.map(p=>p.co)).size} companies</span>${matchHandouts(G[0]).length?'<span class="tag">Patient leaflet ✓</span>':''}</div></div>
+  ${FLG.chips}
+  <div class="tags">${sch.map(s=>`<span class="tag">${esc(tc(s))}</span>`).join('')}${m.ps.some(p=>p.bio)?'<span class="tag">Biosimilar available</span>':''}<span class="tag">${m.ps.length} product${m.ps.length>1?'s':''} · ${new Set(m.ps.map(p=>p.co)).size} companies</span>${matchHandouts(G[0]).length?'<span class="tag">Patient leaflet ✓</span>':''}${ALS.some(isNew)?'<a class="tag t-new" href="#alerts" id="alnew">New safety alert</a>':''}</div>
+  ${FLG.panel}${alertsBox(ALS)}</div>
  <h3 style="margin-top:24px">Pick a strength</h3>
  <p class="small"><span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--ok)"></span>ODB general benefit</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--co)"></span>ODB Limited Use</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--warn)"></span>EAP</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--line)"></span>Not on ODB</span></p>
  ${[...byForm].map(([f,gs])=>`<div class="fgroup">${esc(f)}</div><div class="chips">${gs.map(g=>`<button class="chip ${g===sel?'on':''}" data-k="${esc(g.k)}"><span class="dot" style="background:${dotC(g)}"></span>${esc(g.s)}${chipSh(g)}</button>`).join('')}</div>`).join('')}
@@ -410,6 +438,9 @@ function molecule(m){
  $('#main').querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{cur=null;location.hash=b.dataset.alt});
  $('#fav').onclick=()=>{toggleFav(m);molecule(m)};
  $('#main').querySelectorAll('[data-lu]').forEach(b=>b.onclick=()=>copyText('LU '+b.dataset.lu,'Copied “LU '+b.dataset.lu+'”'));
+ $('#main').querySelectorAll('[data-din]').forEach(b=>b.onclick=()=>copyText(b.dataset.din,'Copied DIN '+b.dataset.din));
+ $('#main').querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{const d=$('#flags');if(!d)return;d.open=true;const t=document.getElementById(b.dataset.f);(t||d).scrollIntoView({block:'center',behavior:'smooth'});if(t){t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}});
+ if($('#alnew'))$('#alnew').onclick=e=>{e.preventDefault();const d=$('#alerts');d.open=true;d.scrollIntoView({block:'center',behavior:'smooth'})};
  if(cur.din){const r=document.getElementById('r'+cur.din);if(r){r.style.background='var(--coS)';r.scrollIntoView({block:'center'})}}
 }
 function prodTable(g){
@@ -447,6 +478,7 @@ function coverage(m,g,G){
  if(rx&&!['gb','temp'].includes(k))out+=eapBox(k);
  out+=privateBox(m,g,st,k);
  out+=programsBox(chronic);
+ out+=plansBox(g);
  return out;
 }
 function shortBox(g){
@@ -492,6 +524,61 @@ function programsBox(chronic){
  <li><b>Trillium Drug Program:</b> for households whose drug costs are high compared with income. Deductible is about 4% of net household income, paid in quarters; then up to $2 per prescription. Program year Aug 1–Jul 31. <a href="https://www.ontario.ca/page/get-help-high-prescription-drug-costs" target="_blank" rel="noopener">Apply</a></li>
  ${chronic?'<li><b>Chronic-use medication:</b> ODB flags this drug as chronic use, so ODB limits how many dispensing fees it pays per year — longer supplies are expected once the patient is stable.</li>':''}
  </ul></details>`;
+}
+
+/* ---------- clinical flags (draft) ---------- */
+function flagsUI(m,sel){
+ const comps=m.k.split(' + ').filter(c=>FL.m[c]);
+ if(!comps.length)return{chips:'',panel:''};
+ const multi=m.k.includes(' + ');
+ const src=k=>{const x=FL.src[k];if(!x)return '';const u=okUrl(x.u);return `<span class="small">Source: ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}${x.ca===false&&!/not Canadian/i.test(x.t)?' <b>(not Canadian)</b>':''}</span>`};
+ const chips=[],rows=[];
+ for(const c of comps){const f=FL.m[c],who=multi?tc(c)+': ':'',id=k=>'fl-'+slug(c)+'-'+k;
+  if(f.sad){chips.push([id('sad'),'f-sad',who+'Sick-day list (SADMANS)',`${f.sad.c} — on Diabetes Canada’s sick-day medication list`]);
+   rows.push([id('sad'),who+'Sick-day medication (SADMANS: '+f.sad.l+' — '+f.sad.c+')','On Diabetes Canada’s sick-day medication list: drugs that may need to be held temporarily during an illness that causes dehydration (vomiting, diarrhea, fever), following the patient’s sick-day plan.',src('sadmans')])}
+  if(f.renal){const r=f.renal,pmu=okUrl(r.u);const lab=r.a===1?'Renal: adjust':r.a===0?'Renal: no adjustment':'Renal: caution';
+   if(r.a!=='c')chips.push([id('renal'),r.a===1?'f-ren':'f-ok',who+lab,r.t]);
+   rows.push([id('renal'),who+lab,esc(r.t),`<span class="small">Source: ${pmu?`<a href="${esc(pmu)}" target="_blank" rel="noopener">${esc(r.pm)}</a>`:esc(r.pm)} (Canadian product monograph)</span>`])}
+  if(f.ismp){chips.push([id('ismp'),'f-hi',who+'High-alert (ISMP)',f.ismp.cat]);
+   rows.push([id('ismp'),who+'High-alert medication',esc(f.ismp.cat)+(f.ismp.list?` (${esc(f.ismp.list)} list)`:''),src(f.ismp.list==='acute'?'ismp-acute':'ismp-community')])}
+  if(f.beers){const b=f.beers;chips.push([id('beers'),'f-age',who+'Beers 2023 (US), 65+',b.t]);
+   rows.push([id('beers'),who+'AGS Beers Criteria 2023 — adults 65+ (US)',esc(b.t)+`<br><span class="small">Table ${esc(b.tbl)}${b.q?' · quality of evidence: '+esc(b.q):''}${b.s?' · strength: '+esc(b.s):''}</span>`,src('beers2023')])}
+  if(f.acb){chips.push([id('acb'),f.acb.s>=3?'f-age':'f-mut',who+'ACB '+f.acb.s,'Anticholinergic Cognitive Burden score '+f.acb.s+' of 3']);
+   rows.push([id('acb'),who+'Anticholinergic burden: ACB score '+f.acb.s,'Score '+f.acb.s+' on the Anticholinergic Cognitive Burden scale (1 = possible, 2–3 = definite anticholinergic effects). Scores add up across a patient’s medicines; a total of 3 or more is linked to more cognitive impairment and falls.',src('acb2012')])}
+ }
+ if(!rows.length)return{chips:'',panel:''};
+ const local=sel&&sel.rt&&sel.rt.split(', ').every(r=>LOCAL_RT.has(r));
+ const M=FL.meta||{};
+ return{chips:chips.length?`<div class="fchips" aria-label="Clinical flags">${chips.map(([i,c,l,t])=>`<button class="fchip ${c}" data-f="${esc(i)}" title="${esc(t)}">${esc(l)}</button>`).join('')}</div>`:'',
+  panel:`<details id="flags" class="flagbox"><summary>Clinical flags (${rows.length}) <span class="badge b-draft">Draft</span></summary>
+  ${M.draft?'<p class="small fdraft">Draft — checked against the cited sources, not yet reviewed by a pharmacist. A missing flag does not mean there is no concern.</p>':''}
+  ${local?'<p class="small fdraft">The strength selected is a locally acting form. These flags describe systemic (oral or injected) use.</p>':''}
+  <dl>${rows.map(([i,h,b,s])=>`<div class="frow" id="${esc(i)}"><dt>${esc(h)}</dt><dd>${b}<br>${s}</dd></div>`).join('')}</dl>
+  <p class="small">${M.ismp?esc(M.ismp)+' ':''}${M.stopp?esc(M.stopp)+' ':''}Calculations and decisions: verify clinically.</p></details>`};
+}
+/* ---------- recalls and safety alerts ---------- */
+function alertsBox(L){
+ if(!AL.meta.built)return '';
+ const nw=L.filter(isNew).length;
+ const li=a=>{const u=okUrl(a.u,'recalls-rappels.canada.ca');return `<li><span class="din">${esc(a.d||'')}</span> ${isNew(a)?'<span class="badge b-new">New</span> ':''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t)}<br><span class="small">${esc([a.c,a.cls,a.iss].filter(Boolean).join(' · '))}</span></li>`};
+ return `<details id="alerts" class="albox" ${nw?'open':''}><summary>Safety alerts (${L.length})${nw?` <span class="badge b-new">${nw} new</span>`:''}</summary>
+ ${L.length?`<ul class="alist">${L.slice(0,8).map(li).join('')}</ul>${L.length>8?`<details class="more"><summary>Show all ${L.length}</summary><ul class="alist">${L.slice(8).map(li).join('')}</ul></details>`:''}`:'<p style="margin:4px 0">No recalls or advisories naming this drug in the last 3 years.</p>'}
+ <p class="small">Health product recalls and advisories from the Government of Canada Recalls and Safety Alerts open data since ${esc(AL.meta.since||'')}, matched by generic or brand name in the title (updated ${esc(AL.meta.built)}). “New” = under 90 days. Matching is strict, so an alert that doesn’t name the drug won’t show here — check <a href="https://recalls-rappels.canada.ca/en" target="_blank" rel="noopener">recalls-rappels.canada.ca</a> for lot numbers and details.</p></details>`;
+}
+/* ---------- other public plans (links only: none publish a downloadable formulary) ---------- */
+const PLANS=[
+ ['NIHB Drug Benefit List (First Nations and Inuit)','https://nihb-ssna.express-scripts.ca/en','Federal plan for registered First Nations and recognized Inuit, including in Ontario. Search the Drug Benefit List on the NIHB provider site (Express Scripts Canada). <a href="https://www.sac-isc.gc.ca/eng/1574784515492/1574784549876" target="_blank" rel="noopener">NIHB pharmacy benefits</a>.'],
+ ['BC PharmaCare','https://pharmacareformularysearch.gov.bc.ca/','PharmaCare Formulary Search.'],
+ ['Alberta Drug Benefit List','https://idbl.ab.bluecross.ca/idbl/load.do','Interactive Drug Benefit List (Alberta Blue Cross).'],
+ ['Saskatchewan Drug Plan','https://formulary.drugplan.ehealthsask.ca/','Online Formulary.'],
+ ['Manitoba Pharmacare','https://web22.gov.mb.ca/eFormulary/','Manitoba Drug Benefits and Interchangeability Formulary search.'],
+ ['Québec RAMQ','https://www.ramq.gouv.qc.ca/en/about-us/list-medications','List of Medications (Liste des médicaments).']];
+function plansBox(g){
+ const dins=[...new Set(g.ps.filter(p=>!p.odbOnly).map(p=>p.d))].slice(0,4);
+ return `<details id="plans"><summary>Other public plans</summary>
+ <p style="margin:4px 0 8px">Search by DIN${dins.length?':':'.'} ${dins.map(d=>`<button class="cpy" data-din="${esc(d)}" aria-label="Copy DIN ${esc(d)}">${esc(d)}</button>`).join(' ')}</p>
+ <ul>${PLANS.map(([n,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b></a> — ${d}</li>`).join('')}</ul>
+ <p class="small">None of these plans publishes its formulary as a downloadable data file, so they are links rather than a coverage lookup (checked 2026-12-05). Tap a DIN to copy it.</p></details>`;
 }
 
 /* ---------- leaflets ---------- */

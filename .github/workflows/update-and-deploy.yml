@@ -42,13 +42,22 @@ jobs:
           python3 scripts/fetch_shortages.py sources
           python3 scripts/build_shortages.py sources
 
+      - name: Refresh recalls and safety alerts (Government of Canada open data)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh]')
+        id: alerts
+        continue-on-error: true    # never blocks the deploy; keeps last week's alerts.json on failure
+        run: |
+          python3 scripts/fetch_alerts.py sources
+          python3 scripts/build_alerts.py sources
+
       - name: Commit refreshed data
-        if: steps.refresh.outcome == 'success' || steps.shortages.outcome == 'success'
+        if: steps.refresh.outcome == 'success' || steps.shortages.outcome == 'success' || steps.alerts.outcome == 'success'
         run: |
           git config user.name "drug-lookup-bot"
           git config user.email "actions@users.noreply.github.com"
           if [ "${{ steps.refresh.outcome }}" = "success" ]; then git add data/products.json data/odb.json; fi
           if [ "${{ steps.shortages.outcome }}" = "success" ]; then git add data/shortages.json; fi
+          if [ "${{ steps.alerts.outcome }}" = "success" ]; then git add data/alerts.json; fi
           if git diff --cached --quiet; then echo "No data changes"; else
             git commit -m "Data refresh $(date +%F)"; git push; fi
 
@@ -59,6 +68,10 @@ jobs:
       - name: Warn if shortage refresh failed
         if: steps.shortages.outcome == 'failure'
         run: echo "::warning::Drug shortage refresh failed — site keeps the previous shortages.json. Check the log above (login problems are explained there)."
+
+      - name: Warn if alerts refresh failed
+        if: steps.alerts.outcome == 'failure'
+        run: echo "::warning::Recalls and safety alerts refresh failed — site keeps the previous alerts.json. Check the log above."
 
       - name: Remove build-only files from the site
         run: rm -rf sources
