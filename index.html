@@ -624,7 +624,7 @@ function leafHTML(h,m,g,multi,o){
  const S=new Set(g?(g.ps.find(x=>!x.odbOnly)||g.ps[0]).m.split(' + '):m.k.split(' + '));
  const notes=Object.entries(h.notes||{}).filter(([k])=>S.has(k)).map(([,v])=>v);
  const how=[...h.how,...notes];
- const missed=['asneeded','once'].includes(h.when)?'':(h.tips||[]).some(t=>/^Missed/.test(t))||(h.notes&&Object.values(h.notes).some(v=>/Missed/.test(v)&&notes.includes(v)))?'':'Missed a dose? Take it when you remember, unless it’s almost time for the next one — then skip it. Never take 2 doses together.';
+ const missed=['asneeded','once'].includes(h.when)?'':[...(h.how||[]),...(h.tips||[])].some(t=>/^(Missed|If you miss)/i.test(t))||(h.notes&&Object.values(h.notes).some(v=>/Missed/.test(v)&&notes.includes(v)))?'':'Missed a dose? Take it when you remember, unless it’s almost time for the next one — then skip it. Never take 2 doses together.';
  const ph=store.get('pharm',{n:'',t:''});
  const qr=o.noqr?'':qrImg(SITE+'#p-'+m.slug);
  return `<div class="stack2"><div class="lh ${qr?'hasqr':''}">${qr?`<div class="qr"><img src="${qr}" alt="QR code to read this leaflet online">Scan to read online</div>`:''}<div class="k">${multi?esc(h.title):'Your medicine'}</div><h4>${esc(m.name)}${g?' '+esc(g.s):''}</h4><div class="for">${esc(h.for)}</div></div>
