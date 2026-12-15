@@ -4,8 +4,9 @@
    - data/: stale-while-revalidate — opens instantly from the cached copy, then refreshes it in the background.
    - Google Fonts: stale-while-revalidate, so the typeface also works offline.
    Bump VERSION whenever SHELL or lib/ files change. */
-const VERSION = 'rx-2026-12-05a';
-const SHELL = ['./', 'index.html', 'handouts.js', 'handouts2.js', 'handouts-auto.js', 'flags.js', 'manifest.webmanifest',
+const VERSION = 'rx-2026-12-15a';
+const SHELL = ['./', 'index.html', 'handouts.js', 'handouts2.js', 'handouts-auto.js', 'flags.js', 'practice.js', 'manifest.webmanifest',
+  'i18n/fr.js', 'i18n/zh.js', 'i18n/pa.js', 'i18n/ta.js', 'i18n/ar.js', 'i18n/tl.js', 'i18n/ur.js', 'i18n/es.js',
   'lib/qrcode.js', 'lib/html2canvas.min.js', 'lib/jspdf.umd.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 const DATA = ['data/products.json', 'data/odb.json', 'data/shortages.json', 'data/alerts.json'];

@@ -185,6 +185,53 @@ body.pv header.top,body.pv .pkfab,body.pv footer{display:none}
 .alist{list-style:none;padding:0!important;margin:4px 0}.alist li{padding:8px 0;border-top:1px solid var(--line)}
 details.more{border:0;padding:0;margin:0}details.more summary{padding:6px 0}
 #plans .cpy{font-variant-numeric:tabular-nums;margin:2px 0}
+/* Day 4: section nav, calculators, scope, compounding, translations, large print */
+.tnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tnav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.tnav a:hover{background:rgba(255,255,255,.14)}.tnav a[aria-current]{background:#fff;color:#2346d1;border-color:#fff}
+.tnav a:focus-visible,.vnav a:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.vnav{display:none}
+.vh{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px}
+.calc{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0;background:var(--bg)}
+.calc h3{margin-bottom:4px}
+.fld select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.fld input{min-height:44px}
+.cout{margin:6px 0 10px}.cout table{max-width:560px}.cout tr.pick td{background:var(--okS)}.big2{font-size:26px;margin:4px 0}
+.vclin{font-weight:700;color:var(--warn);background:var(--warnS);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:14px}
+.refl{line-height:1.5}.refl a{overflow-wrap:anywhere}
+.sl{padding-left:22px}.sl li{margin:6px 0}
+.bh{font-size:17px;margin:18px 0 6px}
+.flt{display:grid;gap:4px;font-size:14px;color:var(--mute);max-width:420px;margin:10px 0}
+.flt input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+details.ma .rfh{color:var(--bad);display:block;margin-top:2px}.pins b{font-variant-numeric:tabular-nums}
+.cnote{margin-top:12px}.cnote summary{font-weight:700}
+.lpick{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.lpick select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.trb{background:var(--warnS);color:var(--ink);border:1.5px solid var(--warn);padding:10px 14px;border-radius:10px;font-size:15px}
+.btn.tgl[aria-pressed=true]{background:var(--coS);border-color:var(--co);color:var(--co)}
+.leaf .bn{font-size:14px;margin-top:8px;color:#4b5263}.leaf .mtn{font-size:14px;color:#4b5263;border-top:1px dashed #d8dce4;padding-top:8px;margin:4px 0 12px}
+.lx-zh{font-family:"Noto Sans SC","Atkinson Hyperlegible",system-ui,sans-serif}
+.lx-pa{font-family:"Noto Sans Gurmukhi","Atkinson Hyperlegible",system-ui,sans-serif}
+.lx-ta{font-family:"Noto Sans Tamil","Atkinson Hyperlegible",system-ui,sans-serif}
+.lx-ar{font-family:"Noto Naskh Arabic","Atkinson Hyperlegible",system-ui,sans-serif}
+.lx-ur{font-family:"Noto Nastaliq Urdu","Atkinson Hyperlegible",system-ui,sans-serif;line-height:2.1}.lx-ur .how li,.lx-ur .box li{line-height:2.2}
+.lx-ta .lh h4,.lx-ta h5{letter-spacing:0}
+.leaf [dir=rtl] .how li::before{margin-top:12px}
+.leaf [dir=rtl] .box ul,.leaf [dir=rtl] ul{padding-left:0;padding-right:20px}
+.leaf .lh.hasqr[dir=rtl],.leaf [dir=rtl] .lh.hasqr{padding-right:30px;padding-left:140px}.leaf [dir=rtl] .qr{right:auto;left:22px}
+@media(max-width:640px){.leaf [dir=rtl] .lh.hasqr{padding-left:18px;padding-right:18px}}
+/* large print: leaflet body 22px+, one column, bigger pictograms */
+body.lp .leaf{max-width:900px}
+body.lp .leaf .lh h4{font-size:44px}body.lp .leaf .lh .for{font-size:25px}body.lp .leaf .lh .k{font-size:20px}
+body.lp .leaf .row,body.lp .leaf .two,body.lp .leaf .ft{grid-template-columns:minmax(0,1fr)}
+body.lp .leaf .ic{border-right:0;border-bottom:1px solid #e3e6ec}body.lp .leaf .ic svg{width:80px;height:80px}
+body.lp .leaf .ic b{font-size:24px}body.lp .leaf .ic span{font-size:22px}
+body.lp .leaf .how{font-size:24px}body.lp .leaf .how li::before{width:14px;height:14px;margin-top:12px}
+body.lp .leaf .expect,body.lp .leaf .box,body.lp .leaf .dose,body.lp .leaf .bn,body.lp .leaf .mtn{font-size:22px}
+body.lp .leaf .expect svg{width:44px;height:44px}body.lp .leaf .box h5{font-size:26px}body.lp .leaf .box h5 svg{width:38px;height:38px}
+body.lp .leaf .ft,body.lp .leaf .ft>div{font-size:20px!important}body.lp .leaf .refs{font-size:16px}
+body.lp .chart table{font-size:22px}body.lp .chart th{font-size:18px}body.lp .chart th svg{width:48px;height:48px}body.lp .chart h4{font-size:40px}body.lp .chart td .pfor{font-size:18px}
+@media print{.trb,.hbar,.lpick{display:none}}
 @media (prefers-reduced-motion:no-preference){.chip,.dd button{transition:background .12s,border-color .12s}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td.num{text-align:start}}
 </style>
@@ -200,6 +247,7 @@ details.more{border:0;padding:0;margin:0}details.more summary{padding:6px 0}
    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Loading drug list…" aria-label="Search by generic name, brand or DIN" disabled>
    <div id="dd" class="dd" role="listbox" hidden></div>
   </div>
+  <nav class="tnav" aria-label="Sections"><a href="#">Drug search</a><a href="#tools">Calculators</a><a href="#scope">Ontario scope</a><a href="#compounding">Compounding</a></nav>
   <div class="prog" id="prog"><i></i></div>
   <div class="meta" id="meta"></div>
  </div>
@@ -213,6 +261,7 @@ details.more{border:0;padding:0;margin:0}details.more summary{padding:6px 0}
 <script src="handouts2.js"></script>
 <script src="handouts-auto.js"></script>
 <script src="flags.js"></script>
+<script src="practice.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -358,11 +407,14 @@ const RANK={gb:0,temp:1,lu:2,eap:3,eapofi:3,nb:5,ofi:5,otc:6,none:7};
 
 /* ---------- views ---------- */
 function route(){
- if(!ODB)return;
  const h=decodeURIComponent(location.hash.slice(1));
+ document.querySelectorAll('.tnav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h||(a.getAttribute('href')==='#'&&!STATIC.has(h))));
+ if(STATIC.has(h)){if(SPEAK)SPEAK.stop();({tools:toolsView,scope:scopeView,compounding:compView})[h]();return}
+ if(!ODB)return;
+ if(SPEAK)SPEAK.stop();
  document.body.classList.toggle('pv',h.startsWith('p-'));
  if(h==='packet'){packetView();return}
- if(h.startsWith('p-')&&SLUG.get(h.slice(2))){patientView(SLUG.get(h.slice(2)));return}
+ if(h.startsWith('p-')){const [ps,pl]=h.slice(2).split('~');if(SLUG.get(ps)){patientView(SLUG.get(ps),pl&&LANGS.some(x=>x.c===pl)?pl:null);return}}
  const m=SLUG.get(h);
  if(!m){home();return}
  if(!cur||cur.m!==m)cur={m,din:null};
@@ -425,7 +477,7 @@ function molecule(m){
  <div class="mhead"><div class="ttl"><h2>${esc(m.name)}</h2><button class="star" id="fav" aria-pressed="${isFav(m.slug)}">${STAR.replace('<svg','<svg fill="'+(isFav(m.slug)?'currentColor':'none')+'"')}${isFav(m.slug)?'Favourite':'Add to favourites'}</button></div><div class="cls">${esc(tc(m.atcn||''))}${m.atc?' · ATC '+esc(m.atc):''}</div>
   ${FLG.chips}
   <div class="tags">${sch.map(s=>`<span class="tag">${esc(tc(s))}</span>`).join('')}${m.ps.some(p=>p.bio)?'<span class="tag">Biosimilar available</span>':''}<span class="tag">${m.ps.length} product${m.ps.length>1?'s':''} · ${new Set(m.ps.map(p=>p.co)).size} companies</span>${matchHandouts(G[0]).length?'<span class="tag">Patient leaflet ✓</span>':''}${ALS.some(isNew)?'<a class="tag t-new" href="#alerts" id="alnew">New safety alert</a>':''}</div>
-  ${FLG.panel}${alertsBox(ALS)}</div>
+  ${FLG.panel}${alertsBox(ALS)}${m.hosp?'':compNote(m)}</div>
  <h3 style="margin-top:24px">Pick a strength</h3>
  <p class="small"><span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--ok)"></span>ODB general benefit</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--co)"></span>ODB Limited Use</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--warn)"></span>EAP</span> <span class="chip" style="pointer-events:none;min-height:0;padding:2px 10px"><span class="dot" style="background:var(--line)"></span>Not on ODB</span></p>
  ${[...byForm].map(([f,gs])=>`<div class="fgroup">${esc(f)}</div><div class="chips">${gs.map(g=>`<button class="chip ${g===sel?'on':''}" data-k="${esc(g.k)}"><span class="dot" style="background:${dotC(g)}"></span>${esc(g.s)}${chipSh(g)}</button>`).join('')}</div>`).join('')}
@@ -618,33 +670,38 @@ const I={
 };
 const WHEN={morning:['sun','In the morning','Same time each day'],evening:['moon','In the evening','Same time each day'],bedtime:['bed','At bedtime',''],twice:['sunmoon','Twice a day','About 12 hours apart'],any:['clock','Once a day','Same time each day'],withmeals:['plate','With meals','As your label says'],weekly:['cal','Once a week','Same day each week'],asneeded:['hand','Only when needed','Follow the daily maximum'],course:['course','Finish the course','Unless told to stop'],asdirected:['clock','As directed','Follow your label'],once:['hand','One dose','Usually just once']};
 const FOOD={with:['plate','With food','Helps your stomach'],either:['plate','With or without food','Your choice — be consistent'],empty:['noplate','Empty stomach','30–60 min before eating'],before:['noplate','Before breakfast','30–60 minutes before'],beforemeals:['noplate','Before meals','15–30 minutes before'],after:['plate','After meals','Right after eating']};
-function leafHTML(h,m,g,multi,o){
+function leafHTML(h0,m,g,multi,o){
  o=o||{};
- const w=WHEN[h.when]||WHEN.asdirected,f=FOOD[h.food]||FOOD.either;
+ const tr=trOf(h0,o.lang),lang=tr?o.lang:'en',L=LG(lang),u=k=>U(lang,k);
+ const h=tr?{...h0,...Object.fromEntries(Object.entries(tr).filter(([k])=>['title','for','how','notes','expect','common','urgent','avoid','tips'].includes(k)))}:h0;
+ const w0=WHEN[h.when]?h.when:'asdirected',f0=FOOD[h.food]?h.food:'either';const w=[WHEN[w0][0],...u('when.'+w0)],f=[FOOD[f0][0],...u('food.'+f0)];
  const S=new Set(g?(g.ps.find(x=>!x.odbOnly)||g.ps[0]).m.split(' + '):m.k.split(' + '));
  const notes=Object.entries(h.notes||{}).filter(([k])=>S.has(k)).map(([,v])=>v);
  const how=[...h.how,...notes];
- const missed=['asneeded','once'].includes(h.when)?'':[...(h.how||[]),...(h.tips||[])].some(t=>/^(Missed|If you miss)/i.test(t))||(h.notes&&Object.values(h.notes).some(v=>/Missed/.test(v)&&notes.includes(v)))?'':'Missed a dose? Take it when you remember, unless it’s almost time for the next one — then skip it. Never take 2 doses together.';
+ const notes0=Object.entries(h0.notes||{}).filter(([k])=>S.has(k)).map(([,v])=>v);
+ const missed=['asneeded','once'].includes(h0.when)?'':[...(h0.how||[]),...(h0.tips||[])].some(t=>/^(Missed|If you miss)/i.test(t))||(h0.notes&&Object.values(h0.notes).some(v=>/Missed/.test(v)&&notes0.includes(v)))?'':u('missed');
  const ph=store.get('pharm',{n:'',t:''});
- const qr=o.noqr?'':qrImg(SITE+'#p-'+m.slug);
- return `<div class="stack2"><div class="lh ${qr?'hasqr':''}">${qr?`<div class="qr"><img src="${qr}" alt="QR code to read this leaflet online">Scan to read online</div>`:''}<div class="k">${multi?esc(h.title):'Your medicine'}</div><h4>${esc(m.name)}${g?' '+esc(g.s):''}</h4><div class="for">${esc(h.for)}</div></div>
- <div class="row"><div class="ic">${I[w[0]]}<div><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></div><div class="ic">${I[f[0]]}<div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div></div><div class="ic">${I.time}<div><b>When it works</b><span>${esc(h.expect.split('. ')[0].replace(/\.$/,''))}</span></div></div></div>
- ${o.pv?'':`<div class="dose"><span class="lab">Your dose</span><div contenteditable="true" data-ph="e.g. Take 1 tablet once a day" class="ed-dose">${esc(o.dose||'')}</div><span class="lab">For</span><div contenteditable="true" data-ph="Patient name (optional)">${esc(o.who||'')}</div></div>`}
+ const qr=o.noqr?'':qrImg(SITE+'#p-'+m.slug+(lang!=='en'?'~'+lang:''));
+ return `<div class="stack2 lx-${lang}" lang="${L.b}" dir="${L.d}"><div class="lh ${qr?'hasqr':''}">${qr?`<div class="qr"><img src="${qr}" alt="QR code to read this leaflet online">${esc(u('scan'))}</div>`:''}<div class="k">${multi?esc(h.title):esc(u('yourMedicine'))}</div><h4>${esc(m.name)}${g?' '+esc(g.s):''}</h4><div class="for">${esc(h.for)}</div></div>
+ <div class="row"><div class="ic">${I[w[0]]}<div><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></div><div class="ic">${I[f[0]]}<div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div></div><div class="ic">${I.time}<div><b>${esc(u('whenWorks'))}</b><span>${esc(((h.expect.match(/^.*?(?:[.!?](?=\s|$)|[。۔؟])/)||[h.expect])[0]).replace(/[.。۔]$/,''))}</span></div></div></div>
+ ${o.pv?'':`<div class="dose"><span class="lab">${esc(u('yourDose'))}</span><div contenteditable="true" data-ph="e.g. Take 1 tablet once a day" class="ed-dose" dir="auto">${esc(o.dose||'')}</div><span class="lab">${esc(u('for'))}</span><div contenteditable="true" data-ph="Patient name (optional)">${esc(o.who||'')}</div></div>`}
  <div class="body"><ul class="how">${how.map(x=>'<li>'+esc(x)+'</li>').join('')}${missed?'<li>'+esc(missed)+'</li>':''}</ul>
- <div class="expect">${I.time}<div><b>What to expect.</b> ${esc(h.expect)}</div></div>
- <div class="two"><div class="box ok"><h5>${I.check}Common, usually mild</h5><ul>${h.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div style="font-size:14px;margin-top:8px;color:#4b5263">Often get better in 1–2 weeks. Tell your pharmacist if they bother you.</div></div>
- <div class="box bad"><h5>${I.alert}Get help right away if</h5><ul>${h.urgent.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div style="font-size:14px;margin-top:8px;font-weight:700">Emergency: call 911</div></div></div>
- <div class="two">${h.avoid.length?`<div class="box av"><h5>${I.stop}Avoid or ask first</h5><ul>${h.avoid.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:''}<div class="box tp"><h5>${I.bulb}Good to know</h5><ul>${[...(h.tips||[]),'Keep all medicines out of reach of children. Store at room temperature unless your label says otherwise.'].map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></div></div></div>`;
+ <div class="expect">${I.time}<div><b>${esc(u('whatToExpect'))}</b> ${esc(h.expect)}</div></div>
+ <div class="two"><div class="box ok"><h5>${I.check}${esc(u('common'))}</h5><ul>${h.common.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="bn">${esc(u('commonNote'))}</div></div>
+ <div class="box bad"><h5>${I.alert}${esc(u('urgent'))}</h5><ul>${h.urgent.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="bn" style="font-weight:700">${esc(u('emergency'))}</div></div></div>
+ <div class="two">${h.avoid.length?`<div class="box av"><h5>${I.stop}${esc(u('avoid'))}</h5><ul>${h.avoid.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:''}<div class="box tp"><h5>${I.bulb}${esc(u('tips'))}</h5><ul>${[...(h.tips||[]),u('keepAway')].map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></div>${tr&&u('machine')?`<p class="mtn">${esc(u('machine'))}</p>`:''}</div></div>`;
 }
 function leafSection(m,g,hs){
  if(!hs.length)return `<h3>Patient leaflet</h3><p>No plain-language leaflet written for ${esc(m.name.toLowerCase())} yet. Use the <b>Patient Medication Information</b> section at the end of the product monograph (open a <i>DPD page</i> link above), and cover these points:</p>
  <ul><li>What it’s for, in one sentence</li><li>How and when to take it; with or without food</li><li>When it starts working</li><li>Common side effects vs. ones that need urgent care</li><li>What to avoid (alcohol, other drugs, pregnancy)</li><li>Missed dose and storage</li></ul>`;
  const ph=store.get('pharm',{n:'',t:''});
+ const lang=store.get('leafLang','en'),u=k=>U(hs.some(h=>trOf(h,lang))?lang:'en',k),L=LG(lang);
  return `<h3>Patient leaflet</h3>${hs.some(h=>!h.reviewed)?'':'<!--'}<p class="small" style="background:var(--warnS);color:var(--warn);padding:8px 12px;border-radius:8px">${hs.every(h=>h.verified)?`Checked against the product monograph and guideline (${esc(hs.map(h=>h.verified.on).sort()[0])}); not yet reviewed by a pharmacist.`:'Draft leaflet — not yet checked line-by-line against the current product monograph; not yet reviewed by a pharmacist. Check it before handing it out.'}</p>${hs.some(h=>!h.reviewed)?'':'-->'}<div class="hbar">${IN_CLAUDE?'':'<button class="btn" id="prt">Print</button>'}<button class="btn ${IN_CLAUDE?'':'alt'}" id="pdf">Download PDF</button><button class="btn alt" id="png">Download image</button><button class="btn alt" id="cp">Copy as text</button><span class="small">Click the dashed lines to type the dose, patient name and your pharmacy details before saving.</span></div>
- <div class="leaf printme" id="leaf">${hs.map(h=>leafHTML(h,m,g,hs.length>1)).join('')}
- <div class="ft"><div><div class="lab">Pharmacy</div><div contenteditable="true" data-ph="Pharmacy name" id="phn">${esc(ph.n)}</div></div><div><div class="lab">Questions? Call</div><div contenteditable="true" data-ph="Pharmacy phone" id="pht">${esc(ph.t)}</div></div>
- <div style="grid-column:1/-1;font-size:13px;color:#4b5263">Ontario Poison Centre: 1-800-268-9017 · Health811 (24/7 nurse advice): 811 · Crisis line: call or text 9-8-8</div></div>
- <div class="refs"><b>Sources:</b> ${[...new Set(hs.flatMap(h=>h.ref))].map(esc).join(' · ')}. This leaflet does not replace advice from your health care team.</div></div>`;
+ <div class="hbar">${langPicker('lflang',lang,hs)}${lpBtn('lflp')}<button class="btn alt tgl" id="lfra" aria-pressed="false">▶ Read aloud</button></div>${trBanner(lang,hs)}
+ <div class="leaf printme" id="leaf" lang="${L.b}">${hs.map(h=>leafHTML(h,m,g,hs.length>1,{lang})).join('')}
+ <div class="ft" dir="${hs.some(h=>trOf(h,lang))?L.d:'ltr'}"><div><div class="lab">${esc(u('pharmacy'))}</div><div contenteditable="true" data-ph="Pharmacy name" id="phn" dir="auto">${esc(ph.n)}</div></div><div><div class="lab">${esc(u('questions'))}</div><div contenteditable="true" data-ph="Pharmacy phone" id="pht" dir="ltr">${esc(ph.t)}</div></div>
+ <div style="grid-column:1/-1;font-size:13px;color:#4b5263">${esc(u('phones'))}</div></div>
+ <div class="refs"><b>${esc(u('sources'))}</b> <span dir="ltr">${[...new Set(hs.flatMap(h=>h.ref))].map(esc).join(' · ')}.</span> ${esc(u('notReplace'))}</div></div>`;
 }
 function bindLeaf(m,g,hs){
  if(!hs.length)return;
@@ -653,6 +710,11 @@ function bindLeaf(m,g,hs){
  const fname=slug(m.name+' '+g.s)+'-patient-leaflet';
  $('#cp').onclick=async()=>{const t=$('#leaf').innerText.replace(/\n{3,}/g,'\n\n');try{await navigator.clipboard.writeText(t);toast('Leaflet text copied')}catch(e){toast('Copy was blocked by the browser')}};
  if($('#prt'))$('#prt').onclick=()=>window.print();$('#pdf').onclick=e=>exportEl($('#leaf'),fname,'pdf',e.target);$('#png').onclick=e=>exportEl($('#leaf'),fname,'png',e.target);
+ const redraw=()=>{const y=window.scrollY;molecule(m);window.scrollTo(0,y)};
+ $('#lflang').onchange=async e=>{const c=e.target.value;store.set('leafLang',c);await ensureLang(c);redraw()};
+ const lang=store.get('leafLang','en');if(!langLoaded(lang))ensureLang(lang).then(ok=>{if(ok&&cur&&cur.m===m&&$('#lflang'))redraw()});else loadFont(LG(lang));
+ bindLP('lflp',redraw);
+ $('#lfra').onclick=e=>readAloud(e.currentTarget,()=>$('#leaf'));
 }
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
 function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -731,8 +793,13 @@ function packetView(){
  ${items.map(({it,i,m,g})=>`<tr data-i="${i}"><td><b>${esc(m.name)}</b><br><span class="small">${esc(g.s)} ${esc(g.form.toLowerCase())}</span></td><td><input type="text" data-f="dose" value="${esc(it.dose)}" placeholder="e.g. 1 tablet"><input type="text" data-f="note" value="${esc(it.note)}" placeholder="Note (e.g. with food)" style="margin-top:6px"></td><td>${Object.entries(SCHED).map(([k,v])=>`<label><input type="checkbox" data-t="${k}" ${it.t[k]?'checked':''}>${v[1]}</label>`).join('')}<label><input type="checkbox" data-t="prn" ${it.t.prn?'checked':''}>As needed</label></td><td><button class="btn alt" data-rm="${i}" aria-label="Remove ${esc(m.name)}">Remove</button></td></tr>`).join('')}
  </tbody></table></div>
  <div class="hbar" style="margin-top:16px">${IN_CLAUDE?'':'<button class="btn" id="pkprt">Print</button>'}<button class="btn ${IN_CLAUDE?'':'alt'}" id="pkpdf">Download PDF</button><button class="btn alt" id="pkclr">Clear packet</button></div>
+ <div class="hbar">${langPicker('pklang',store.get('pkLang','en'),items.flatMap(x=>x.hs))}${lpBtn('pklp')}<button class="btn alt tgl" id="pkra" aria-pressed="false">▶ Read aloud</button></div><div id="pktrb">${trBanner(store.get('pkLang','en'),items.flatMap(x=>x.hs))}</div>
  <div class="leaf printme" id="pkdoc"></div>`;
  const draw=()=>{$('#pkdoc').innerHTML=pkDoc()};draw();
+ $('#pklang').onchange=async e=>{const c=e.target.value;store.set('pkLang',c);await ensureLang(c);packetView()};
+ {const c=store.get('pkLang','en');if(!langLoaded(c))ensureLang(c).then(ok=>{if(ok&&location.hash==='#packet')packetView()});else loadFont(LG(c))}
+ bindLP('pklp',packetView);
+ $('#pkra').onclick=e=>readAloud(e.currentTarget,()=>$('#pkdoc'));
  const sv=()=>{store.set('pkpt',{name:$('#pkname').value,date:$('#pkdate').value});store.set('pharm',{n:$('#pkph').value,t:$('#pkpt').value});draw()};
  ['#pkname','#pkdate','#pkph','#pkpt'].forEach(id=>$(id).addEventListener('input',sv));
  $('#main').querySelectorAll('tr[data-i]').forEach(tr=>{const it=PK[+tr.dataset.i];
@@ -746,26 +813,226 @@ function packetView(){
 let clearArm=0;function b4clear(){if(Date.now()-clearArm<4000)return true;clearArm=Date.now();toast('Press “Clear packet” again to confirm');return false}
 function pkDoc(){
  const pi=store.get('pkpt',{name:'',date:''});const ph=store.get('pharm',{n:'',t:''});const items=pkItems();
+ const lang0=store.get('pkLang','en'),lang=items.some(x=>x.hs.some(h=>trOf(h,lang0)))?lang0:'en',L=LG(lang),u=k=>U(lang,k);
+ const SL={m:u('morning'),n:u('noon'),e:u('evening'),b:u('bedtime')};
  const cell=on=>on?'<span class="tick">✓</span>':'';
- const chart=`<div class="pkpage"><div class="chart"><h4>My medicines</h4><div class="sub">${pi.name?esc(pi.name)+' · ':''}${esc(pi.date||'')}${ph.n?' · '+esc(ph.n):''}${ph.t?' · '+esc(ph.t):''}</div>
- <table><thead><tr><th>Medicine</th>${Object.values(SCHED).map(v=>`<th>${I[v[0]]}${v[1]}</th>`).join('')}<th>${I.hand}As needed</th></tr></thead><tbody>
- ${items.map(({it,m,g,hs})=>`<tr><td><b>${esc(m.name)}</b> ${esc(g.s)}<br>${it.dose?esc(it.dose)+'<br>':''}<span class="pfor">${esc(hs[0]?hs[0].for.split('. ')[0].replace(/\.$/,''):'')}${it.note?' · '+esc(it.note):''}</span></td>${['m','n','e','b'].map(k=>`<td>${cell(it.t[k])}</td>`).join('')}<td>${it.t.prn?'<span class="prn">When needed</span>':''}</td></tr>`).join('')}
+ const chart=`<div class="pkpage" lang="${L.b}" dir="${L.d}"><div class="chart lx-${lang}"><h4>${esc(u('myMeds'))}</h4><div class="sub">${pi.name?esc(pi.name)+' · ':''}${esc(pi.date||'')}${ph.n?' · '+esc(ph.n):''}${ph.t?' · '+esc(ph.t):''}</div>
+ <table><thead><tr><th>${esc(u('medicine'))}</th>${Object.entries(SCHED).map(([k,v])=>`<th>${I[v[0]]}${esc(SL[k])}</th>`).join('')}<th>${I.hand}${esc(u('asNeeded'))}</th></tr></thead><tbody>
+ ${items.map(({it,m,g,hs})=>{const t=hs[0]&&trOf(hs[0],lang);const fr=t?t.for:hs[0]?hs[0].for:'';return `<tr><td><b dir="ltr">${esc(m.name)} ${esc(g.s)}</b><br>${it.dose?`<span dir="auto">${esc(it.dose)}</span><br>`:''}<span class="pfor">${esc(fr.split(/(?<=[.。۔])\s/)[0].replace(/[.。۔]$/,''))}${it.note?' · '+esc(it.note):''}</span></td>${['m','n','e','b'].map(k=>`<td>${cell(it.t[k])}</td>`).join('')}<td>${it.t.prn?`<span class="prn">${esc(u('whenNeeded'))}</span>`:''}</td></tr>`}).join('')}
  </tbody></table>
- <p style="font-size:14px;color:#4b5263;margin-top:14px">Bring this list to every appointment and to the hospital. Ontario Poison Centre 1-800-268-9017 · Health811: 811 · Crisis line: 9-8-8</p></div></div>`;
- const leaflets=items.filter(x=>x.hs.length).map(({it,m,g,hs})=>hs.map(h=>leafHTML(h,m,g,hs.length>1,{dose:[it.dose,it.note].filter(Boolean).join(' — '),who:pi.name})).join('')).join('');
+ <p style="font-size:14px;color:#4b5263;margin-top:14px">${esc(u('bring'))}</p></div></div>`;
+ const leaflets=items.filter(x=>x.hs.length).map(({it,m,g,hs})=>hs.map(h=>leafHTML(h,m,g,hs.length>1,{dose:[it.dose,it.note].filter(Boolean).join(' — '),who:pi.name,lang})).join('')).join('');
  const refs=[...new Set(items.flatMap(x=>x.hs.flatMap(h=>h.ref)))];
- return chart+leaflets+`<div class="refs"><b>Sources:</b> ${refs.map(esc).join(' · ')}. These leaflets do not replace advice from your health care team.</div>`;
+ return chart+leaflets+`<div class="refs" dir="${L.d}"><b>${esc(u('sources'))}</b> <span dir="ltr">${refs.map(esc).join(' · ')}.</span> ${esc(u('notReplace'))}</div>`;
 }
 /* ---------- patient view (QR target) ---------- */
-function patientView(m){
+function patientView(m,lang0){
  const seen=new Set(),hs=[];let g0=null;
  for(const g of groups(m)){for(const h of matchHandouts(g)){if(!seen.has(h.id)){seen.add(h.id);hs.push(h);g0=g0||g}}}
+ const want=lang0||store.get('pvLang','en');
+ if(!langLoaded(want)){$('#main').innerHTML='<p class="status">Loading…</p>';ensureLang(want).then(()=>patientView(m,lang0));return}
+ loadFont(LG(want));
+ const lang=hs.some(h=>trOf(h,want))?want:'en',L=LG(lang),u=k=>U(lang,k);
  window.scrollTo(0,0);
- $('#main').innerHTML=`<div class="pvhead" style="margin:-28px calc(-1 * max(5vw,16px)) 20px"><b>Medicine information from your pharmacy</b></div>
- ${hs.length?`<div class="leaf">${hs.map(h=>leafHTML(h,m,null,hs.length>1,{pv:1,noqr:1})).join('')}<div class="refs"><b>Sources:</b> ${[...new Set(hs.flatMap(h=>h.ref))].map(esc).join(' · ')}. This information does not replace advice from your pharmacist or doctor. Follow the directions on your prescription label.</div></div>`:
+ $('#main').innerHTML=`<div class="pvhead" style="margin:-28px calc(-1 * max(5vw,16px)) 20px" lang="${L.b}" dir="${L.d}"><b>${esc(u('pvHead'))}</b></div>
+ <div class="hbar">${langPicker('pvlang',want,hs)}${lpBtn('pvlp')}<button class="btn alt tgl" id="pvra" aria-pressed="false">▶ Read aloud</button></div>
+ ${lang!=='en'?`<p class="trb" lang="${L.b}" dir="${L.d}">${esc(u('machine'))}</p>`:want!=='en'?`<p class="trb">Not yet available in ${esc(LG(want).e)} — shown in English.</p>`:''}
+ ${hs.length?`<div class="leaf" id="pvleaf" lang="${L.b}">${hs.map(h=>leafHTML(h,m,null,hs.length>1,{pv:1,noqr:1,lang})).join('')}<div class="refs" dir="${L.d}"><b>${esc(u('sources'))}</b> <span dir="ltr">${[...new Set(hs.flatMap(h=>h.ref))].map(esc).join(' · ')}.</span> ${esc(u('pvNotReplace'))}</div></div>`:
  `<p>We don’t have a plain-language sheet for ${esc(m.name.toLowerCase())} yet. Please ask your pharmacist, or read the patient section of the official product monograph on Health Canada’s Drug Product Database.</p>`}
- <p class="small" style="margin-top:18px">Emergency: call 911 · Ontario Poison Centre 1-800-268-9017 · Health811: 811 · Crisis line: call or text 9-8-8</p>`;
+ <p class="small" style="margin-top:18px" dir="${L.d}">${esc(u('pvFooter'))}</p>`;
+ $('#pvlang').onchange=async e=>{const c=e.target.value;store.set('pvLang',c);await ensureLang(c);const y=location.hash.slice(3).split('~')[0];history.replaceState(null,'','#p-'+y+(c!=='en'?'~'+c:''));patientView(m,c)};
+ bindLP('pvlp',()=>patientView(m,lang0));
+ $('#pvra').onclick=e=>readAloud(e.currentTarget,()=>$('#pvleaf'));
 }
+/* ---------- practice reference views: #tools, #scope, #compounding (practice.js, draft) ---------- */
+const PR=window.PRACTICE||{meta:{},calc:{},scope:{},comp:{}};
+const STATIC=new Set(['tools','scope','compounding']);
+const srcList=(L,lab)=>L&&L.length?`<p class="small refl"><b>${esc(lab||'Sources')}:</b> ${L.map(x=>{const u=okUrl(x.u);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}).join(' · ')}</p>`:'';
+const draftNote=()=>PR.meta.draft?`<p class="small fdraft">Draft — checked against the cited sources on ${esc(PR.meta.checked||'')}; not yet reviewed by a pharmacist. Verify clinically before relying on it.</p>`:'';
+const VERIFY='<p class="vclin">Verify clinically. This is a reference calculation, not a dose for a specific patient.</p>';
+function viewHead(t,sub){document.body.classList.remove('pv');$('#q').value='';window.scrollTo(0,0);return `<nav class="vnav" aria-label="Practice tools">${[['tools','Calculators'],['scope','Ontario scope'],['compounding','Compounding']].map(([h,l])=>`<a href="#${h}" ${location.hash==='#'+h?'aria-current="page"':''}>${l}</a>`).join('')}</nav><h2 class="vh">${esc(t)}</h2><p class="status">${sub}</p>`}
+const fmt=(v,d=1)=>isFinite(v)?(Math.round(v*10**d)/10**d).toLocaleString('en-CA'):'—';
+const numIn=(id,lab,ph,extra='')=>`<label>${lab}<input id="${id}" type="number" inputmode="decimal" step="any" min="0" placeholder="${esc(ph)}" ${extra}></label>`;
+
+function toolsView(){
+ const C=PR.calc||{};const O=C.opioid||{rows:[]},S=C.steroid||{rows:[]},D=C.supply||{pens:[],inh:[]};
+ $('#main').innerHTML=viewHead('Calculators','Reference calculations with the formula and source shown. They do not give doses for specific patients.')+draftNote()+`
+ <section class="calc" id="c-crcl"><h3>Creatinine clearance (Cockcroft–Gault)</h3>
+  <div class="fld">${numIn('cg-age','Age (years)','e.g. 72')}<label>Sex<select id="cg-sex"><option value="m">Male</option><option value="f">Female</option></select></label>${numIn('cg-wt','Weight (kg)','e.g. 80')}${numIn('cg-ht','Height (cm)','e.g. 170')}${numIn('cg-scr','Serum creatinine (µmol/L)','e.g. 110')}</div>
+  <div id="cg-out" class="cout" aria-live="polite"><p class="small">Enter age, sex, weight, height and creatinine.</p></div>
+  <details><summary>Formula and which weight to use</summary><ul>
+   <li><b>CrCl (mL/min)</b> = (140 − age) × weight (kg) × <b>1.23</b> (male) or <b>1.04</b> (female) ÷ serum creatinine (µmol/L).</li>
+   <li><b>Ideal body weight</b> (Devine): male 50 kg, female 45.5 kg, + 0.91 kg per cm over 152.4 cm. <b>Adjusted body weight</b> = IBW + 0.4 × (actual − IBW).</li>
+   <li><b>Which weight</b> (Winter 2012): underweight (actual < IBW) → actual weight; normal BMI → IBW; overweight or obese (BMI ≥ 25) → adjusted weight. Brown 2013 suggests giving a range from IBW to actual weight.</li>
+   <li>Rounding a low creatinine up (e.g. to 88 µmol/L) did not improve accuracy (Winter 2012). The equation is unreliable when creatinine is changing (acute kidney injury), in amputees, very low muscle mass, pregnancy and children.</li>
+   <li>Use the measure the product monograph used for its cut-offs (usually Cockcroft–Gault CrCl). KDIGO 2024 (international) accepts creatinine eGFR for most dosing, not indexed to body surface area at extremes of body size.</li></ul>${srcList(C.crcl&&C.crcl.refs,'References')}</details>${VERIFY}</section>
+
+ <section class="calc" id="c-med"><h3>Opioid daily morphine equivalents (MED)</h3>
+  <p class="small">Ratios from the 2017 Canadian Guideline for Opioids for Chronic Non-Cancer Pain (Busse et al., CMAJ 2017, Table 2). Enter each opioid's <b>total daily dose</b>.</p>
+  <div id="med-rows"></div><div class="hbar"><button class="btn alt" id="med-add">+ Add another opioid</button></div>
+  <div class="fld">${numIn('med-fent','Transdermal fentanyl (mcg/h), optional','e.g. 25')}</div>
+  <div id="med-out" class="cout" aria-live="polite"></div>
+  <details><summary>Conversion table and cautions</summary><div class="scroll"><table class="stack"><thead><tr><th>Opioid</th><th class="num">× to oral MED</th><th class="num">× from oral morphine</th><th class="num">= 50 MED</th><th class="num">= 90 MED</th></tr></thead><tbody>${O.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${r.lo?esc(r.lo+'–'+r.hi):esc(r.f)}</td><td class="num">${esc(r.to)}</td><td class="num">${esc(r.m50)}</td><td class="num">${esc(r.m90)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">${O.rows.filter(r=>r.note).map(r=>esc(r.note)).join(' ')} Where the guideline gives a range (codeine, tramadol, tapentadol) the calculator shows the range and uses the midpoint for the total.</p>
+  <p><b>Transdermal fentanyl</b> is not in the 2017 table. McMaster's Opioid Manager band: ${(O.fentanyl||[]).map(([a,b])=>esc(a)+' mg oral morphine/day ≈ '+esc(b)+' mcg/h').join('; ')}.</p>
+  <ul><li><b>Equivalents are approximate.</b> Conversion ratios vary with genetics, other drugs, kidney and liver function.</li><li><b>Switching opioids:</b> reduce the calculated equianalgesic dose by 25–50% for incomplete cross-tolerance (2017 guideline, Recommendation 8); larger reductions when the previous dose was high.</li><li><b>Methadone and buprenorphine</b> have no fixed ratio; rotation to methadone is for experienced prescribers.</li><li><b>Thresholds:</b> 2017 guideline — keep under 90 MED/day (strong) and suggest under 50 (weak). 2024 Canadian Opioid Prescribing Guideline — suggest avoiding more than 80 mg MME/day in a trial and seldom if ever exceeding 150; these don't apply to people already on long-term therapy, and forced tapering is not recommended.</li></ul>
+  ${srcList(O.refs,'References')}</details>${VERIFY}</section>
+
+ <section class="calc" id="c-ster"><h3>Corticosteroid equivalents (oral/IV)</h3>
+  <div class="fld"><label>Steroid<select id="st-drug">${S.rows.map(r=>`<option value="${esc(r.id)}" ${r.id==='prednisone'?'selected':''}>${esc(r.n)}</option>`).join('')}</select></label>${numIn('st-dose','Dose (mg)','e.g. 40')}</div>
+  <div id="st-out" class="cout" aria-live="polite"></div>
+  <details><summary>Table and cautions</summary><div class="scroll"><table class="stack"><thead><tr><th>Drug</th><th class="num">Equivalent dose (mg)</th><th class="num">Glucocorticoid potency</th><th class="num">Mineralocorticoid potency</th><th class="num">Duration (h)</th></tr></thead><tbody>${S.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${esc(r.eq)}</td><td class="num">${esc(r.gc)}</td><td class="num">${esc(r.mc)}</td><td class="num">${esc(r.dur)}</td></tr>`).join('')}</tbody></table></div>
+  <ul><li>Equivalence is for <b>glucocorticoid (anti-inflammatory) effect</b>, oral or IV. Mineralocorticoid effect differs a lot (dexamethasone and betamethasone have almost none). Potency by intramuscular, intra-articular or inhaled routes varies.</li><li>Fludrocortisone is not interchangeable: 0.1 mg has about the mineralocorticoid effect of 20 mg hydrocortisone.</li><li>Longer-acting steroids suppress the HPA axis more for the same equivalent dose.</li></ul>
+  ${srcList(S.refs,'Reference')}</details>${VERIFY}</section>
+
+ <section class="calc" id="c-days"><h3>Days' supply</h3>
+  <div class="fld"><label>Product type<select id="ds-type"><option value="tab">Tablets / capsules</option><option value="liq">Oral liquid (mL)</option><option value="inh">Inhaler (actuations)</option><option value="ins">Insulin pen or vial (units)</option></select></label></div>
+  <div class="fld" id="ds-f"></div>
+  <div id="ds-out" class="cout" aria-live="polite"></div>
+  <details><summary>Formula and pack sizes</summary><ul>
+   <li><b>Days</b> = total quantity ÷ (amount per dose × doses per day), rounded down.</li>
+   <li><b>Inhaler:</b> (actuations per device × devices) ÷ (puffs per dose × doses per day). Common Canadian counts: ${(D.inh||[]).map(x=>esc(x.n)+' '+x.d).join('; ')}.</li>
+   <li><b>Insulin:</b> (units per pen × pens) ÷ (units per day + priming units × injections per day). Pens: ${(D.pens||[]).map(x=>esc(x.n)+' = '+x.u+' units').join('; ')}. Discard opened insulin after the in-use period on the label (often 28 days) even if units remain.</li>
+   <li>PRN directions: use the maximum daily use the prescriber wrote.</li></ul>${srcList(D.refs,'References')}</details>${VERIFY}</section>`;
+ bindTools();
+}
+function bindTools(){
+ const C=PR.calc||{};const v=id=>{const e=document.getElementById(id);return e?parseFloat(e.value):NaN};
+ /* CrCl */
+ const cg=()=>{const age=v('cg-age'),wt=v('cg-wt'),ht=v('cg-ht'),scr=v('cg-scr'),f=$('#cg-sex').value==='f';
+  if(!(age>0&&wt>0&&scr>0)){$('#cg-out').innerHTML='<p class="small">Enter age, sex, weight, height and creatinine.</p>';return}
+  const k=f?1.04:1.23,cr=w=>(140-age)*w*k/scr;
+  const ibw=ht>0?(f?45.5:50)+0.91*(ht-152.4):NaN,adj=isFinite(ibw)?ibw+0.4*(wt-ibw):NaN,bmi=ht>0?wt/((ht/100)**2):NaN;
+  let pick='tbw',why='No height given, so only actual body weight can be used.';
+  if(isFinite(ibw)){if(wt<ibw){pick='tbw';why='Actual weight is below ideal weight — use actual weight.'}else if(bmi>=25){pick='adj';why='BMI '+fmt(bmi)+' (overweight or obese) — adjusted body weight was least biased (Winter 2012).'}else{pick='ibw';why='BMI '+fmt(bmi)+' (normal) — ideal body weight was least biased (Winter 2012).'}}
+  const row=(k2,lab,w)=>`<tr class="${pick===k2?'pick':''}"><td>${lab}${pick===k2?' <span class="badge b-gb">Suggested</span>':''}</td><td class="num">${isFinite(w)?fmt(w)+' kg':'—'}</td><td class="num"><b>${isFinite(w)?fmt(cr(w),0)+' mL/min':'—'}</b></td></tr>`;
+  $('#cg-out').innerHTML=`<div class="scroll"><table><thead><tr><th>Weight used</th><th class="num">Weight</th><th class="num">CrCl</th></tr></thead><tbody>${row('tbw','Actual body weight',wt)}${row('ibw','Ideal body weight',ibw)}${row('adj','Adjusted body weight (0.4)',adj)}</tbody></table></div><p class="small">${esc(why)}${isFinite(ibw)&&ht<152.4?' Height under 152.4 cm: the IBW formula is not validated — use judgement.':''}${isFinite(ibw)?' Range (Brown 2013): '+fmt(cr(Math.min(ibw,wt)),0)+'–'+fmt(cr(wt),0)+' mL/min.':''}</p><p class="small">Shown: (140 − ${fmt(age,0)}) × weight × ${k} ÷ ${fmt(scr,0)}</p>`};
+ ['cg-age','cg-wt','cg-ht','cg-scr','cg-sex'].forEach(id=>document.getElementById(id).addEventListener('input',cg));cg();
+ /* MED */
+ const O=C.opioid||{rows:[]};let nrow=0;
+ const addRow=()=>{const i=nrow++;const d=document.createElement('div');d.className='fld medrow';d.innerHTML=`<label>Opioid<select data-o="${i}">${O.rows.map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join('')}</select></label><label>Total daily dose (mg)<input type="number" inputmode="decimal" step="any" min="0" data-d="${i}" placeholder="e.g. 20"></label>`;$('#med-rows').appendChild(d);d.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',med))};
+ const med=()=>{let tot=0,lo=0,hi=0,parts=[];
+  $('#med-rows').querySelectorAll('.medrow').forEach(r=>{const o=O.rows.find(x=>x.id===r.querySelector('select').value),d=parseFloat(r.querySelector('input').value);if(!o||!(d>0))return;const m=d*o.f;tot+=m;lo+=d*(o.lo||o.f);hi+=d*(o.hi||o.f);parts.push(`${esc(o.n)} ${fmt(d)} mg × ${o.lo?esc(o.lo+'–'+o.hi):esc(o.f)} = ${o.lo?fmt(d*o.lo,0)+'–'+fmt(d*o.hi,0):fmt(m,0)} MED`)});
+  const fe=v('med-fent');let fl='';if(fe>0){const b=(O.fentanyl||[]).map(([a,mc])=>({a:a.split('–').map(Number),mc:+mc}));const hit=b.find(x=>x.mc===fe);
+   if(hit){lo+=hit.a[0];hi+=hit.a[1];tot+=(hit.a[0]+hit.a[1])/2;fl=`Fentanyl ${fe} mcg/h ≈ ${hit.a[0]}–${hit.a[1]} mg MED/day (Opioid Manager band).`}else fl='Fentanyl: enter a standard patch strength (25, 37, 50, 62, 75, 87 or 100 mcg/h) — other values are not in the Opioid Manager table and are not added.'}
+  if(!parts.length&&!fl){$('#med-out').innerHTML='<p class="small">Enter at least one opioid and its total daily dose.</p>';return}
+  const band=tot>=150?['v-none','At or above 150 MED — 2024 guideline: seldom if ever exceed this']:tot>=90?['v-none','At or above 90 MED — above the 2017 recommended limit']:tot>=80?['v-eap','80 MED or more — 2024 guideline suggests avoiding above 80 during a trial']:tot>=50?['v-eap','50 MED or more — 2017 guideline suggests staying under 50']:['v-gb','Under 50 MED'];
+  $('#med-out').innerHTML=`<div class="verdict ${band[0]}"><div class="big">≈ ${fmt(tot,0)} mg MED/day${Math.round(lo)!==Math.round(hi)?` <span style="font-size:17px">(range ${fmt(lo,0)}–${fmt(hi,0)})</span>`:''}</div><p>${esc(band[1])}.</p></div><ul class="small">${parts.map(p=>'<li>'+p+'</li>').join('')}${fl?'<li>'+esc(fl)+'</li>':''}</ul><p class="small">Approximate. When switching opioids, reduce the calculated dose of the new opioid by 25–50%.</p>`};
+ addRow();$('#med-add').onclick=addRow;$('#med-fent').addEventListener('input',med);med();
+ /* steroid */
+ const S=C.steroid||{rows:[]};const st=()=>{const r=S.rows.find(x=>x.id===$('#st-drug').value),d=v('st-dose');if(!r||!(d>0)){$('#st-out').innerHTML='<p class="small">Pick a steroid and enter a dose.</p>';return}
+  const pe=d/r.eq*5;$('#st-out').innerHTML=`<p><b>${fmt(d,2)} mg ${esc(r.n.toLowerCase())}</b>${r.id==='prednisone'?' — equivalent glucocorticoid doses:':` ≈ <b>${fmt(pe,1)} mg prednisone</b> in glucocorticoid effect.`}</p><div class="scroll"><table><tbody>${S.rows.filter(x=>x!==r).map(x=>`<tr><td>${esc(x.n)}</td><td class="num"><b>${fmt(d/r.eq*x.eq,2)} mg</b></td></tr>`).join('')}</tbody></table></div><p class="small">Shown: ${fmt(d,2)} ÷ ${r.eq} (equivalent dose of ${esc(r.n.toLowerCase())}) × equivalent dose of the other steroid.</p>`};
+ $('#st-drug').addEventListener('input',st);$('#st-dose').addEventListener('input',st);st();
+ /* days' supply */
+ const D=C.supply||{pens:[],inh:[]};
+ const F={tab:[['ds-q','Quantity dispensed (tablets)','e.g. 90'],['ds-a','Tablets per dose','e.g. 1'],['ds-n','Doses per day','e.g. 2']],
+  liq:[['ds-q','Volume dispensed (mL)','e.g. 150'],['ds-a','mL per dose','e.g. 5'],['ds-n','Doses per day','e.g. 3']],
+  inh:[['ds-q','Actuations per device','e.g. 200'],['ds-c','Number of devices','e.g. 1'],['ds-a','Puffs per dose','e.g. 2'],['ds-n','Doses per day','e.g. 4']],
+  ins:[['ds-q','Units per pen or vial','e.g. 300'],['ds-c','Number of pens or vials','e.g. 5'],['ds-a','Units per day (total)','e.g. 40'],['ds-n','Injections per day','e.g. 1'],['ds-p','Priming units per injection','e.g. 2']]};
+ const dsDraw=()=>{const t=$('#ds-type').value;$('#ds-f').innerHTML=F[t].map(([id,l,p])=>numIn(id,l,p,id==='ds-p'?'value="2"':id==='ds-c'?'value="1"':'')).join('')+(t==='inh'?`<label>Common device<select id="ds-dev"><option value="">—</option>${D.inh.map(x=>`<option value="${x.d}">${esc(x.n)} (${x.d})</option>`).join('')}</select></label>`:t==='ins'?`<label>Common pen or vial<select id="ds-dev"><option value="">—</option>${D.pens.map(x=>`<option value="${x.u}">${esc(x.n)} (${x.u} units)</option>`).join('')}</select></label>`:'');
+  $('#ds-f').querySelectorAll('input,select').forEach(e=>e.addEventListener('input',ds));if($('#ds-dev'))$('#ds-dev').addEventListener('change',e=>{if(e.target.value){$('#ds-q').value=e.target.value;ds()}});ds()};
+ const ds=()=>{const t=$('#ds-type').value,q=v('ds-q'),a=v('ds-a'),n=v('ds-n'),c=t==='inh'||t==='ins'?v('ds-c'):1,p=t==='ins'?(v('ds-p')||0):0;let days=NaN,f='';
+  if(t==='ins'){const use=a+p*n;days=q*c/use;f=`(${fmt(q,0)} × ${fmt(c,0)}) ÷ (${fmt(a)} + ${fmt(p)} × ${fmt(n,0)}) = ${fmt(days,1)}`}
+  else{days=q*c/(a*n);f=t==='inh'?`(${fmt(q,0)} × ${fmt(c,0)}) ÷ (${fmt(a)} × ${fmt(n)}) = ${fmt(days,1)}`:`${fmt(q)} ÷ (${fmt(a)} × ${fmt(n)}) = ${fmt(days,1)}`}
+  $('#ds-out').innerHTML=isFinite(days)&&days>0?`<p class="big2"><b>${Math.floor(days)} days</b></p><p class="small">Shown: ${f}${t==='ins'&&isFinite(days)&&days>28?' · Check the in-use discard period: an opened pen often expires after 28 days, which can limit the real supply.':''}</p>`:'<p class="small">Fill in every box.</p>'};
+ $('#ds-type').addEventListener('input',dsDraw);dsDraw();
+}
+
+function scopeView(){
+ const S=PR.scope||{};const A=S.ailments||[];
+ const pins=a=>`<span class="pins">Rx in person <b>${esc(a.pins[0])}</b> · no Rx in person <b>${esc(a.pins[1])}</b> · Rx virtual <b>${esc(a.pins[2])}</b> · no Rx virtual <b>${esc(a.pins[3])}</b></span>`;
+ const bl=(L,src)=>`<ul class="sl">${(L||[]).map(x=>'<li>'+x+'</li>').join('')}</ul>${srcList(src)}`;
+ $('#main').innerHTML=viewHead('Ontario pharmacist scope','What Ontario pharmacists can prescribe, renew, adapt and inject, and how to bill it. Checked '+esc(S.asof||'')+' — rules change by regulation and Executive Officer notice, so confirm on the linked pages.')+draftNote()+`
+ <section><h3>Minor ailments <span class="badge b-lu">28 ailments</span></h3>
+ <p class="small">As of ${esc(S.ailmentsAsof||'')}. Drugs must be from Schedule 4 of O. Reg. 256/24 for that ailment; finish OCP's mandatory minor ailments module first; notify the primary care provider. A red flag means refer — and no minor ailment fee can be claimed. Fee: <b>$19 in person, $15 virtual</b>, with or without a prescription.</p>
+ <p class="small fdraft">${esc(S.pending||'')}</p>
+ <label class="flt">Filter<input id="ma-q" type="search" placeholder="e.g. UTI, lice, eye"></label>
+ <div id="ma-list">${A.map((a,i)=>`<details class="ma" data-n="${esc(a.n.toLowerCase())}"><summary>${esc(a.n)} ${a.isNew?'<span class="badge b-new">New Jul 2026</span>':''} <span class="small">· max ${a.m}/yr</span></summary>
+  <b class="rfh">Red flags — refer</b><ul>${a.rf.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+  <p class="small">${pins(a)}${a.shared?'<br>'+esc(a.shared)+'.':''}${a.note?'<br>'+esc(a.note)+'.':''}</p>
+  <p class="small">Red flags from: ${(u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.src)}</a>`:esc(a.src))(okUrl(a.u))}</p></details>`).join('')}</div>
+ ${srcList(S.ailmentsSrc)}</section>
+ <section class="hsec"><h3>Renewing and adapting prescriptions</h3>${bl(S.renew,S.renewSrc)}</section>
+ <section class="hsec"><h3>Vaccines and injections</h3>${bl(S.vaccines,S.vaccSrc)}</section>
+ <section class="hsec"><h3>Paxlovid and oseltamivir</h3>${bl(S.paxlovid,S.paxSrc)}</section>
+ <section class="hsec"><h3>Billing quick reference</h3><p class="small">Amounts and PINs as stated on each block's “as of” source. Check the <a href="https://www.ontario.ca/page/ontario-public-drug-programs-executive-officer-communications" target="_blank" rel="noopener">Executive Officer communications</a> page for newer notices before you rely on them.</p>
+ ${(S.billing||[]).map(b=>`<h4 class="bh">${esc(b.h)} <span class="small">· as of ${esc(b.asof)}</span></h4><div class="scroll"><table class="stack"><thead><tr><th>Service</th><th>PIN</th><th class="num">Fee</th><th>Notes</th></tr></thead><tbody>${b.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="din">${esc(r[1])}</td><td class="num"><b>${esc(r[2])}</b></td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>${b.note?`<p class="small">${esc(b.note)}</p>`:''}`).join('')}
+ ${srcList(S.billSrc)}</section>`;
+ const f=$('#ma-q');f.addEventListener('input',()=>{const t=f.value.trim().toLowerCase();$('#ma-list').querySelectorAll('.ma').forEach(d=>{const hit=!t||d.dataset.n.includes(t)||d.textContent.toLowerCase().includes(t);d.hidden=!hit;if(t&&hit&&d.dataset.n.includes(t))d.open=true})});
+}
+
+function compView(){
+ const K=PR.comp||{};const B=K.bud||{};
+ const tbl=(h,rows,heads)=>`<h4 class="bh">${esc(h)}</h4><div class="scroll"><table class="stack"><thead><tr>${heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===1?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const links=L=>`<ul class="sl">${(L||[]).map(x=>{const u=okUrl(x.u);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</li>`}).join('')}</ul>`;
+ const nol=ODB?[...MOL.values()].filter(m=>!m.hosp&&noLiquid(m)).length:0;
+ $('#main').innerHTML=viewHead('Compounding','ODB payment rules, standards and beyond-use dates for non-sterile compounding in Ontario. Checked '+esc(K.asof||'')+'.')+draftNote()+`
+ <section><h3>Making an oral liquid: checklist</h3><ol class="sl">${(K.practical||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
+ <p class="small">${nol?`${nol.toLocaleString('en-CA')} drugs in this lookup have a marketed tablet or capsule but no marketed oral liquid in Canada; their drug pages show a “compounded product?” note.`:''}</p>${links(K.formulas)}</section>
+ <section class="hsec"><h3>When ODB pays for a compounded product</h3><ul class="sl">${(K.odb||[]).map(x=>'<li>'+x+'</li>').join('')}</ul>${srcList(K.odbSrc)}</section>
+ <section class="hsec"><h3>Beyond-use dates (BUD)</h3>${B.napra?tbl(B.napra.h,B.napra.rows,['Preparation','Maximum BUD','Storage']):''}${B.usp?tbl(B.usp.h,B.usp.rows,['Preparation','Maximum BUD','Storage']):''}<ul class="sl">${(B.notes||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>${srcList(B.src)}</section>
+ <section class="hsec"><h3>Risk levels (NAPRA non-sterile)</h3>${tbl('Level of requirements',K.levels||[],['Level','Typical preparations','Facility'])}<p class="small">${esc(K.levelNote||'')}</p></section>
+ <section class="hsec"><h3>Standards</h3><h4 class="bh">NAPRA model standards</h4>${links(K.stds)}<h4 class="bh">Ontario College of Pharmacists and Health Canada</h4>${links(K.ocp)}</section>`;
+}
+/* molecules with an oral tablet/capsule but no marketed oral liquid (DPD marketed products) */
+const LIQ=/^(Solution|Syrup|Suspension|Liquid|Drops|Elixir|Powder For (Solution|Suspension)|Granules For|Tablet For Suspension|Emulsion)/i;
+const SOLID=/^(Tablet|Capsule)/i;
+function noLiquid(m){if(m._nl!==undefined)return m._nl;const oral=m.ps.filter(p=>!p.odbOnly&&(p.r||[]).includes('Oral'));m._nl=oral.some(p=>(p.f||[]).some(f=>SOLID.test(f))&&!OTC(p))&&!oral.some(p=>(p.f||[]).some(f=>LIQ.test(f)));return m._nl}
+function compNote(m){
+ if(!noLiquid(m))return '';
+ const alt=[...new Set(m.ps.filter(p=>(p.r||[]).includes('Oral')).flatMap(p=>p.f||[]).filter(f=>/Orally-Disintegrating|Chewable|Granules|Powder|Film/i.test(f)))];
+ return `<details class="cnote"><summary>Compounded product? <span class="small">No marketed oral liquid in Canada</span></summary><p style="margin:4px 0">No oral solution, suspension or syrup of ${esc(m.name.toLowerCase())} is marketed in Canada (Health Canada DPD).${alt.length?' Other easy-to-swallow forms that are marketed: '+esc(alt.join(', ').toLowerCase())+'.':''} For a patient who can't swallow tablets, a compounded liquid may be needed: use a published, stability-tested formula and its beyond-use date.</p>
+ <p class="small" style="margin:4px 0">ODB can pay for an oral liquid made from a single ODB-benefit tablet or capsule with no other active ingredient (ODPRM s. 6.1). <a href="#compounding">Compounding rules, BUDs and formula sources</a></p></details>`;
+}
+
+/* ---------- leaflet translations (i18n/<lang>.js, machine-translated drafts) ---------- */
+const LANGS=[['en','English','English','ltr','en-CA',''],['fr','Français','French','ltr','fr-CA',''],['zh','简体中文','Simplified Chinese','ltr','zh-CN','Noto Sans SC'],['pa','ਪੰਜਾਬੀ','Punjabi','ltr','pa-IN','Noto Sans Gurmukhi'],['ta','தமிழ்','Tamil','ltr','ta-IN','Noto Sans Tamil'],['ar','العربية','Arabic','rtl','ar','Noto Naskh Arabic'],['tl','Tagalog','Tagalog','ltr','fil-PH',''],['ur','اردو','Urdu','rtl','ur-PK','Noto Nastaliq Urdu'],['es','Español','Spanish','ltr','es-US','']].map(([c,n,e,d,b,f])=>({c,n,e,d,b,f}));
+const LG=c=>LANGS.find(x=>x.c===c)||LANGS[0];
+window.I18N=window.I18N||{};
+const EN_UI={yourMedicine:'Your medicine',when:Object.fromEntries(Object.entries(WHEN).map(([k,v])=>[k,[v[1],v[2]]])),food:Object.fromEntries(Object.entries(FOOD).map(([k,v])=>[k,[v[1],v[2]]])),whenWorks:'When it works',yourDose:'Your dose',for:'For',missed:'Missed a dose? Take it when you remember, unless it’s almost time for the next one — then skip it. Never take 2 doses together.',whatToExpect:'What to expect.',common:'Common, usually mild',commonNote:'Often get better in 1–2 weeks. Tell your pharmacist if they bother you.',urgent:'Get help right away if',emergency:'Emergency: call 911',avoid:'Avoid or ask first',tips:'Good to know',keepAway:'Keep all medicines out of reach of children. Store at room temperature unless your label says otherwise.',pharmacy:'Pharmacy',questions:'Questions? Call',phones:'Ontario Poison Centre: 1-800-268-9017 · Health811 (24/7 nurse advice): 811 · Crisis line: call or text 9-8-8',sources:'Sources:',notReplace:'This leaflet does not replace advice from your health care team.',scan:'Scan to read online',machine:'This is a computer translation of the English leaflet. A fluent speaker has not checked it yet. If anything is unclear, ask your pharmacist.',myMeds:'My medicines',medicine:'Medicine',morning:'Morning',noon:'Noon',evening:'Evening',bedtime:'Bedtime',asNeeded:'As needed',whenNeeded:'When needed',bring:'Bring this list to every appointment and to the hospital. Ontario Poison Centre 1-800-268-9017 · Health811: 811 · Crisis line: 9-8-8',pvHead:'Medicine information from your pharmacy',pvNotReplace:'This information does not replace advice from your pharmacist or doctor. Follow the directions on your prescription label.',pvFooter:'Emergency: call 911 · Ontario Poison Centre 1-800-268-9017 · Health811: 811 · Crisis line: call or text 9-8-8'};
+function U(lang,key){const u=lang&&lang!=='en'&&I18N[lang]&&I18N[lang].ui;let v=u;for(const p of key.split('.'))v=v==null?v:v[p];if(v!=null&&v!=='')return v;let e=EN_UI;for(const p of key.split('.'))e=e==null?e:e[p];return e}
+/* the translation of one leaflet, or null if missing or made from an older English version */
+function trOf(h,lang){if(!lang||lang==='en'||!I18N[lang])return null;const t=I18N[lang].L&&I18N[lang].L[h.id];if(!t)return null;if(h.verified&&t.from&&t.from!==h.verified.on)return null;return t}
+const langLoaded=c=>c==='en'||!!I18N[c];
+const fontOn=new Set();
+function loadFont(L){if(!L.f||fontOn.has(L.f))return;fontOn.add(L.f);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+L.f.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.appendChild(l)}
+async function ensureLang(c){const L=LG(c);loadFont(L);if(langLoaded(c))return true;try{await loadScript('i18n/'+c+'.js');return !!I18N[c]}catch(e){toast('Couldn’t load the '+L.e+' translations');return false}}
+function langPicker(id,cur,hs){
+ return `<label class="lpick">Language <select id="${id}">${LANGS.map(L=>{const n=L.c==='en'||!hs?'':(I18N[L.c]?hs.filter(h=>trOf(h,L.c)).length+'/'+hs.length:'');return `<option value="${L.c}" ${L.c===cur?'selected':''}>${esc(L.n)}${L.c!=='en'?' — '+esc(L.e):''}${n?' ('+n+')':''}</option>`}).join('')}</select></label>`;
+}
+function trBanner(lang,hs){
+ if(!lang||lang==='en')return '';const L=LG(lang);
+ if(!I18N[lang])return `<p class="trb">Loading ${esc(L.e)} translations…</p>`;
+ const miss=hs.filter(h=>!trOf(h,lang));const M=I18N[lang].meta||{};
+ return `<p class="trb"><b>Translation — have a fluent speaker check before use.</b> ${esc(L.e)} machine translation (draft) of the verified English leaflet${M.made?', made '+esc(M.made):''}; not yet checked by a fluent speaker or a pharmacist.${miss.length?` <br><b>Not translated yet, shown in English:</b> ${esc(miss.map(h=>h.title).join(', '))}.`:''}</p>`;
+}
+/* ---------- large print and read aloud ---------- */
+let LP=!!store.get('lp',0);document.body.classList.toggle('lp',LP);
+const lpBtn=id=>`<button class="btn alt tgl" id="${id}" aria-pressed="${LP}">${LP?'✓ ':''}Large print</button>`;
+function bindLP(id,redraw){const b=document.getElementById(id);if(b)b.onclick=()=>{LP=!LP;store.set('lp',LP?1:0);document.body.classList.toggle('lp',LP);redraw()}}
+let SPEAK=null;
+function speakText(el){
+ const lang=el.getAttribute('lang')||'en';const parts=[];
+ const walk=n=>{if(n.nodeType===3){const t=n.textContent.replace(/\s+/g,' ').trim();if(t)parts.push(t);return}if(n.nodeType!==1)return;if(n.matches('.qr,.refs,script,style,svg,[contenteditable]:empty'))return;const blk=/^(DIV|P|LI|H4|H5|B|SPAN|UL|TD|TH)$/.test(n.tagName);for(const c of n.childNodes)walk(c);if(blk&&parts.length&&!/[.!?。:：؟]$/.test(parts[parts.length-1]))parts[parts.length-1]+='.'};
+ walk(el);
+ const lines=[];let cur='';for(const p of parts){if((cur+' '+p).length>600&&cur){lines.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)lines.push(cur);
+ return {lang,lines};
+}
+async function readAloud(btn,getEl){
+ if(SPEAK){SPEAK.stop();return}
+ const el=getEl();if(!el)return;const {lang,lines}=speakText(el);const L=LG(lang);const old=btn.textContent;
+ const done=()=>{SPEAK=null;btn.textContent=old;btn.setAttribute('aria-pressed','false')};
+ btn.textContent='■ Stop reading';btn.setAttribute('aria-pressed','true');
+ if(IN_CLAUDE){let t=null;try{t=await window.claude.use('tts')}catch(e){}
+  if(t){SPEAK={stop:()=>{try{t.stop()}catch(e){}done()}};try{await t.speak(lines.map(text=>({text,language:L.b})))}catch(e){if(e&&e.code==='not_granted')toast('Read aloud is turned off for this page');else if(e&&e.code!=='viewer_stopped'&&SPEAK)toast('Read aloud stopped')}done();return}}
+ if(!('speechSynthesis' in window)){done();toast('Read aloud isn’t available in this browser');return}
+ const ss=window.speechSynthesis;ss.cancel();
+ const vs=ss.getVoices();const base=L.b.split('-')[0];const voice=vs.find(v=>v.lang.replace('_','-').toLowerCase()===L.b.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(base))||(base==='tl'?vs.find(v=>/^fil/i.test(v.lang)):null);
+ if(!voice&&vs.length&&lang!=='en')toast('No '+L.e+' voice on this device — it may read in another accent or not at all');
+ let i=0,stopped=false;SPEAK={stop:()=>{stopped=true;ss.cancel();done()}};
+ const next=()=>{if(stopped)return;if(i>=lines.length){done();return}const u=new SpeechSynthesisUtterance(lines[i++]);u.lang=L.b;if(voice)u.voice=voice;u.rate=.95;u.onend=next;u.onerror=()=>{if(!stopped)done()};ss.speak(u)};next();
+}
+if(STATIC.has(decodeURIComponent(location.hash.slice(1))))route();
 load().catch(e=>{$('#main').innerHTML='<p class="empty">Couldn’t load the drug data. Reload to try again. ('+esc(e.message)+')</p>'});
 }
 </script>
