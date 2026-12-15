@@ -38,7 +38,7 @@ Done 2026-12-03: (1) covered alternatives, (2) patient packet with pill chart, (
    Show them as small chips under the molecule title with tooltips and references. Cover at least the 150 molecules
    that have leaflets. Verify each fact against the monograph or source with web search.
 
-## Day 4: Dec 6
+## Day 4: Dec 6 (built 2026-12-15; practice.js and all translations draft, see commit notes)
 10. **Calculators** (new view `#tools`, linked in the header): CrCl by Cockcroft-Gault (actual, ideal and adjusted
     body weight, with guidance on which to use), oral morphine equivalents using the ratios in the 2017 Canadian Opioid
     Guideline (show the table and its source; warn that equivalents are approximate and conversions need

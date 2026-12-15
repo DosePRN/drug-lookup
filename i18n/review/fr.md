@@ -1,0 +1,28 @@
+# Notes for the French reviewer: batch fr-rest
+
+- antiviral: "cold sores" became "feux sauvages" (Québec/Canadian usage). Check that it suits Ontario francophone patients; "boutons de fièvre" is the alternative.
+- antiviral: "safer sex" became "relations sexuelles protégées".
+- antiviral: "rash appearing" (shingles) became "l'apparition des rougeurs sur la peau".
+- metro: "furry tongue" became "langue pâteuse". Please check it is natural.
+- metro, alpha2 and others: "text 9-8-8" became "textez le 9-8-8", matching earlier leaflets (one older leaflet uses "envoyez un texto au").
+- fluconazole: "inserts put in the vagina" became "ovules qu'on met dans le vagin". "Thrush" became "muguet".
+- fluconazole: "sexually transmitted infection" became "infection transmissible sexuellement" (ITS, Canadian usage).
+- fluconazole and topiramate: "water pill" became "diurétique (pilule pour éliminer l'eau)".
+- alpha: "enlarged prostate (BPH)" became "prostate grossie (hypertrophie bénigne de la prostate ou HBP)".
+- alpha: "floppy iris" became "iris flasque". Check the patient-friendly wording.
+- alpha: "sulfa allergy" became "allergie aux sulfamides (« sulfa »)".
+- alpha: "eye surgeon" became "chirurgien des yeux".
+- alpha2: "eye doctor" became "optométriste ou ophtalmologiste". This is slightly more specific than the English; please confirm it is acceptable.
+- alpha2: "off-label" became "hors indication".
+- alpha2: "blood pressure spike" became "montée brusque de la pression".
+- atomoxetine: "inhalers" became "pompes" (everyday Canadian French). The alternative is "inhalateurs".
+- atomoxetine: "MAOI" became "IMAO". "liver injury" became "atteinte du foie".
+- atomoxetine: "split into a morning and a late-afternoon/early-evening dose" became "en 2 doses (une le matin et une en fin d'après-midi ou en début de soirée)".
+- ondansetron: "Dissolving tablets (ODT)" became "comprimés qui fondent dans la bouche (ODT)". The English abbreviation was kept to match the label. "PKU" became "PCU".
+- ondansetron: "serotonin syndrome" became "syndrome sérotoninergique". The word is technical but is the standard term.
+- topiramate: "cleft lip and palate" became "bec-de-lièvre et fente du palais". Consider "fente labiale" if "bec-de-lièvre" seems dated.
+- topiramate: "spotting" became "petites pertes de sang".
+- topiramate: "valproic acid" became "acide valproïque (valproic acid)", with the English kept so it matches the label.
+- Drug names were kept in English spelling, as in the earlier leaflets (e.g. warfarin, phenytoin, metformin).
+- _ui.json: "Scan to read online" became "Balayez pour lire en ligne" (OQLF). "Numérisez" is the alternative.
+- _ui.json: "Before breakfast" became "Avant le déjeuner", using the Canadian sense of the morning meal. Please confirm.

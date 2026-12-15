@@ -62,3 +62,11 @@ clinical guideline before it counts as verified.** For each leaflet:
 ## Reviewing
 Every leaflet shows a "Draft — not yet reviewed" banner until it has `reviewed:true`. After a pharmacist
 checks a leaflet, change `draft:true` to `reviewed:true`, or ask Claude to do it.
+
+## Translations (i18n/<lang>.js)
+- Machine translations (`draft:true, machine:true`) of the **verified** English leaflets: French for every leaflet; Simplified
+  Chinese, Punjabi, Tamil, Arabic, Tagalog, Urdu and Spanish for the 40 most-dispensed leaflet classes.
+- Each translated leaflet stores `from` = the English leaflet's `verified.on`. If the English leaflet is re-verified or changed,
+  the page shows English for it until it is re-translated (translate only from verified English).
+- `i18n/review/<lang>.md` lists terms the translators flagged for a fluent speaker. After a fluent speaker checks a language,
+  set `meta.machine:false` and record who checked it in that file.

@@ -1,0 +1,25 @@
+# Arabic (ar-rest): points for a fluent reviewer
+
+- chc: the A-C-H-E-S warning keeps the English mnemonic "(A-C-H-E-S)" and puts the letter after each sign, e.g. "(A)". In Arabic the letters mean nothing, so consider dropping the mnemonic or the letters.
+- chc: "migraine with aura" is given as صداع نصفي مع أورة plus an explanation in parentheses. Please check the gloss.
+- chc and others: female-addressed forms (أنتِ، حامل، ترضعين) are used for pregnancy and breastfeeding items, and the whole chc leaflet is in the feminine. Check that this sounds natural.
+- ics: "controller inhaler" is بخاخ الستيرويد الوقائي, and "reliever/rescue inhaler" is بخاخ الإسعاف. Check that patients will recognise these.
+- ics: "spacer (valved holding chamber)" is الحجرة المساعدة (spacer). Check the term.
+- ics/penicillin/ceph: "thrush" is فطريات الفم / القُلاع. Check it is understood.
+- "hives" is شَرى (طفح بارز مع حكة). Check that it is common enough for patients.
+- "Prescriber" is rendered as مَن وصف لك الدواء throughout. In pred this is repeated often (اتصل بمن وصف لك الدواء), so check it reads well.
+- "seizure (fit)" is نوبة تشنّج (صرع). Note that صرع can mean epilepsy itself.
+- macrolide: "fussy when feeding" (infant) is متضايقًا وكثير البكاء عند الرضاعة. Check this phrasing.
+- macrolide: "myasthenia gravis" is الوهن العضلي الوبيل. This is a medical term, so check whether a plain gloss is needed.
+- penicillin: "Mono (infectious mononucleosis)" is داء كثرة الوحيدات العدوائية (mono). The term is technical, so consider adding a plain gloss.
+- penicillin: "floppiness" (child) is ارتخاء الجسم. Check it.
+- doac: "spinal/epidural needle" is إبرة في الظهر (في العمود الفقري أو تخدير فوق الجافية). Check that this is clear.
+- alpha: "floppy iris" is ارتخاء القزحية; "cataract/glaucoma" are الماء الأبيض (الساد) / الماء الأزرق (الزَّرَق). Usage varies by region.
+- alpha: "light-headedness" is خفّة الرأس. Check it is idiomatic.
+- allopurinol: "organ meats" is الأحشاء كالكبد والكلاوي. كلاوي is colloquial, so consider الكلى.
+- allopurinol: "Han Chinese" is أصل صيني (هان). Check it.
+- bisphos: "groin" is أصل الفخذ. Check it.
+- asa: "coffee grounds" is حبيبات القهوة المطحونة. Check it.
+- Herbal names: St. John's wort and ginkgo are kept in English with an Arabic gloss (نبتة سانت جون، الجنكة).
+- UI: "machine" uses ترجمة آلية (بالكمبيوتر). The "for" label is لعلاج. Check that it fits the layout where it appears.
+- UI: Health811 is glossed as "nurse advice 24/7" in phones and as خط النصائح الصحية elsewhere.
